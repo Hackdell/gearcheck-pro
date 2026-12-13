@@ -1,0 +1,19 @@
+{
+  "name": "GearCheck Pro · Control de Equipos",
+  "short_name": "GearCheck",
+  "description": "Checklist visual con fotos y modo sin conexión para control de inventario y eventos.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b0f19'/%3E%3Crect x='36' y='36' width='440' height='440' rx='92' fill='%2338bdf8'/%3E%3Cpath d='M160 264l64 64 136-144' fill='none' stroke='%230b0f19' stroke-width='44' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

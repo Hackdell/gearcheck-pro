@@ -1,11 +1,10 @@
-const CACHE_NAME = 'gearcheck-pro-v1';
+const CACHE_NAME = 'gearcheck-pro-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json'
 ];
 
-// Instalación: guarda la interfaz base en caché
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -14,7 +13,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Activación: limpia cachés antiguos si actualizas la versión
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -27,11 +25,9 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Estrategia Network-First con respaldo en Caché para funcionar offline
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // No cachear peticiones de sincronización hacia Google Apps Script
   if (event.request.url.includes('script.google.com')) return;
 
   event.respondWith(

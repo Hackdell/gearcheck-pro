@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gearcheck-pro-v2';
+const CACHE_NAME = 'gearcheck-pro-v5';
 const CORE_ASSETS = [
   './',
   './index.html',

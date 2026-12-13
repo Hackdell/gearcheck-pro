@@ -1326,8 +1326,12 @@
     }
 
     /* ==========================================================================
-       4. COLA DE SINCRONIZACIÓN OFFLINE -> GOOGLE APPS SCRIPT
+       4. COLA DE SINCRONIZACIÓN OFFLINE -> GOOGLE APPS SCRIPT (ANTI-CONCURRENCIA)
        ========================================================================== */
+    let isSyncing = false;
+    let pendingResync = false;
+    let syncDebounceTimer = null;
+
     function isEffectivelyOnline() {
       return navigator.onLine && !state.simulatedOffline;
     }
@@ -1344,7 +1348,10 @@
       renderSyncQueue();
 
       if (isEffectivelyOnline() && state.gasUrl) {
-        processSyncQueue(true);
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = setTimeout(() => {
+          processSyncQueue(true);
+        }, 650);
       }
     }
 
@@ -1358,8 +1365,19 @@
         return;
       }
 
+      if (isSyncing) {
+        pendingResync = true;
+        return;
+      }
+
+      isSyncing = true;
+      pendingResync = false;
       const syncLabel = document.getElementById('syncBtnLabel');
       syncLabel.textContent = 'Subiendo...';
+
+      const queueSnapshotIds = state.syncQueue
+        .map(q => q.id)
+        .filter(id => id !== undefined);
 
       if (state.gasUrl) {
         try {
@@ -1377,18 +1395,26 @@
           const data = await response.json();
           if (data.status !== 'ok') throw new Error(data.message || 'Error en servidor');
 
-          // Reemplaza fotos Base64 locales por enlaces permanentes de Drive
+          // Solo actualiza fotos de equipos que siguen existiendo localmente
           if (Array.isArray(data.items)) {
+            const currentLocalIds = new Set(state.items.map(i => i.id));
             for (const updatedItem of data.items) {
-              await dbPut('items', updatedItem);
+              if (currentLocalIds.has(updatedItem.id)) {
+                await dbPut('items', updatedItem);
+              }
             }
             state.items = await dbGetAll('items');
           }
 
-          await dbClear('syncQueue');
-          state.syncQueue = [];
+          for (const qId of queueSnapshotIds) {
+            await dbDelete('syncQueue', qId);
+          }
+          state.syncQueue = await dbGetAll('syncQueue');
+
           renderAll();
-          showToast('Sincronizado con Google Sheets y Drive');
+          if (!pendingResync) {
+            showToast('Sincronizado con Google Sheets y Drive');
+          }
         } catch (err) {
           showToast('Error al sincronizar: ' + err.message);
         }
@@ -1399,9 +1425,15 @@
         showToast('Cola local limpia (pega tu URL /exec en Eventos y Sync)');
       }
 
+      isSyncing = false;
       syncLabel.textContent = 'Sync';
       updateNetworkUI();
       renderSyncQueue();
+
+      if (pendingResync || state.syncQueue.length > 0) {
+        pendingResync = false;
+        processSyncQueue(true);
+      }
     }
 
     async function pullFromGoogleDrive() {

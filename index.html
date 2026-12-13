@@ -36,6 +36,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
@@ -50,19 +56,21 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 15, 25, 0.92);
+      width: 100%;
+      background: rgba(11, 15, 25, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 12px 14px;
     }
 
     .header-top {
+      width: 100%;
       max-width: 960px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -70,6 +78,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-icon {
@@ -85,7 +94,7 @@
     }
 
     .brand h1 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -99,7 +108,8 @@
     .status-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .net-badge {
@@ -145,7 +155,8 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       transition: 0.15s;
     }
 
@@ -155,13 +166,16 @@
 
     /* MAIN CONTAINER */
     main {
+      width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px;
+      overflow-x: hidden;
     }
 
     .tab-section {
       display: none;
+      width: 100%;
       animation: fadeIn 0.2s ease;
     }
 
@@ -179,21 +193,24 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 12px;
       margin-bottom: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      width: 100%;
     }
 
     .event-select-row {
       display: flex;
       gap: 8px;
       align-items: center;
+      width: 100%;
     }
 
     select, input[type="text"], input[type="number"], input[type="date"], input[type="url"], textarea {
       width: 100%;
+      min-width: 0;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
@@ -223,15 +240,15 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 10px 12px;
+      padding: 10px 8px;
       border-radius: 9px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: 0.2s;
     }
 
@@ -257,7 +274,7 @@
     .progress-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -283,13 +300,14 @@
       border: 1px solid rgba(239, 68, 68, 0.45);
       color: #fecaca;
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 12px;
       margin-bottom: 14px;
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      font-size: 0.85rem;
     }
 
     .alert-missing.visible {
@@ -305,17 +323,20 @@
       display: flex;
       gap: 8px;
       margin-bottom: 12px;
+      width: 100%;
       flex-wrap: wrap;
     }
 
     .search-wrap {
-      flex: 1;
-      min-width: 200px;
+      flex: 1 1 180px;
+      min-width: 0;
     }
 
     .chips-scroll {
       display: flex;
       gap: 8px;
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       padding-bottom: 8px;
       margin-bottom: 12px;
@@ -335,6 +356,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: 0.15s;
     }
@@ -345,15 +367,10 @@
       border-color: var(--primary);
     }
 
-    .chip.danger-chip.active {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
-
     /* ITEM CARDS */
     .category-group {
       margin-bottom: 20px;
+      width: 100%;
     }
 
     .category-header {
@@ -361,11 +378,11 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
-      padding: 0 4px;
+      padding: 0 2px;
     }
 
     .category-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--primary);
@@ -373,7 +390,7 @@
     }
 
     .category-count {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       background: var(--surface);
       padding: 2px 8px;
@@ -385,6 +402,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
+      width: 100%;
     }
 
     @media (min-width: 680px) {
@@ -394,13 +412,16 @@
     }
 
     .item-card {
+      width: 100%;
+      max-width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 10px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      overflow: hidden;
       transition: transform 0.12s, border-color 0.2s, background-color 0.2s;
     }
 
@@ -420,8 +441,8 @@
     }
 
     .thumb-btn {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 10px;
       overflow: hidden;
       background: var(--surface-2);
@@ -441,11 +462,11 @@
 
     .thumb-zoom-hint {
       position: absolute;
-      bottom: 3px;
-      right: 3px;
-      background: rgba(11, 15, 25, 0.78);
+      bottom: 2px;
+      right: 2px;
+      background: rgba(11, 15, 25, 0.8);
       color: #fff;
-      font-size: 10px;
+      font-size: 9px;
       padding: 1px 4px;
       border-radius: 4px;
     }
@@ -457,7 +478,7 @@
 
     .item-name {
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -469,7 +490,7 @@
       gap: 6px;
       flex-wrap: wrap;
       margin-top: 3px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
@@ -499,17 +520,24 @@
     }
 
     .item-note {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .card-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .check-action {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       border: 2px solid var(--border);
       background: var(--surface-2);
@@ -537,15 +565,16 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 15px;
-      font-size: 0.86rem;
+      padding: 10px 14px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: 0.15s;
+      flex-shrink: 0;
     }
 
     .btn-primary {
@@ -580,8 +609,9 @@
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
       z-index: 40;
-      background: rgba(18, 24, 39, 0.96);
+      background: rgba(18, 24, 39, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
@@ -632,12 +662,12 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(5, 8, 15, 0.82);
+      background: rgba(5, 8, 15, 0.84);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .modal-backdrop.open {
@@ -652,7 +682,7 @@
       max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
     }
 
@@ -661,10 +691,11 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
+      gap: 8px;
     }
 
     .modal-header h2 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .form-group {
@@ -730,21 +761,24 @@
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 14px;
+      width: 100%;
     }
 
     .panel-card h3 {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .queue-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 10px;
+      padding: 9px 10px;
       background: var(--surface-2);
       border-radius: 9px;
       margin-top: 6px;
@@ -754,7 +788,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 16px;
+      padding: 32px 16px;
       color: var(--text-muted);
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -771,13 +805,15 @@
       color: var(--text);
       padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       z-index: 80;
       opacity: 0;
       pointer-events: none;
       transition: 0.25s;
       box-shadow: var(--shadow);
+      max-width: 90vw;
+      text-align: center;
     }
 
     .toast.show {
@@ -827,11 +863,11 @@
 
         <div class="phase-switch">
           <button class="phase-btn active ida" id="btnModeIda" data-mode="ida">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
             1. Ida (Salida)
           </button>
           <button class="phase-btn regreso" id="btnModeRegreso" data-mode="regreso">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
             2. Regreso (Vuelta)
           </button>
         </div>
@@ -898,7 +934,7 @@
           Todos los cambios y fotos comprimidas se guardan al instante en el dispositivo. Cuando tengas señal, se envían a tu Google Sheets y carpeta de Drive.
         </p>
         <div class="form-group">
-          <label for="gasUrlInput">URL Web App de Google Apps Script (Opcional por ahora)</label>
+          <label for="gasUrlInput">URL Web App de Google Apps Script</label>
           <div style="display:flex; gap:8px;">
             <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
             <button class="btn btn-secondary btn-sm" id="saveGasUrlBtn">Guardar</button>
@@ -906,8 +942,10 @@
         </div>
         <div id="syncQueueContainer"></div>
         <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="pullDriveBtn">Descargar desde Drive</button>
           <button class="btn btn-secondary btn-sm" id="exportBackupBtn">Exportar respaldo JSON</button>
-          <button class="btn btn-danger btn-sm" id="resetDemoBtn">Restaurar datos de ejemplo</button>
+          <button class="btn btn-danger btn-sm" id="clearAllBtn">Vaciar catálogo (Empezar en blanco)</button>
+          <button class="btn btn-secondary btn-sm" id="resetDemoBtn">Restaurar datos de ejemplo</button>
         </div>
       </div>
     </section>
@@ -1070,7 +1108,7 @@
       onlyMissing: false,
       simulatedOffline: false,
       tempPhotoDataUrl: '',
-      gasUrl: localStorage.getItem('gc_gas_url') || 'https://script.google.com/macros/s/AKfycbxBLtGrT3W5FsVw6QMDqVJ9jHAa2ttaflATINdwFDzEBt2pOb7gIPsdborQcv7PkL7h_Q/exec'
+      gasUrl: localStorage.getItem('gc_gas_url') || ''
     };
 
     function openDatabase() {
@@ -1179,11 +1217,17 @@
     }
 
     /* ==========================================================================
-       3. DATOS INICIALES DE EJEMPLO (PARA PROBAR DESDE EL PRIMER SEGUNDO)
+       3. DATOS INICIALES DE EJEMPLO (SOLO LA PRIMERA VEZ)
        ========================================================================== */
     async function seedDemoDataIfEmpty() {
+      if (localStorage.getItem('gc_initialized')) return;
+
       const existingItems = await dbGetAll('items');
-      if (existingItems.length > 0) return;
+      const existingEvents = await dbGetAll('events');
+      if (existingItems.length > 0 || existingEvents.length > 0) {
+        localStorage.setItem('gc_initialized', '1');
+        return;
+      }
 
       const demoItems = [
         {
@@ -1265,6 +1309,8 @@
       for (const it of demoItems) await dbPut('items', it);
       for (const ev of demoEvents) await dbPut('events', ev);
       for (const lk of demoLinks) await dbPut('eventItems', lk);
+
+      localStorage.setItem('gc_initialized', '1');
     }
 
     async function loadStateFromDB() {
@@ -1302,106 +1348,94 @@
       }
     }
 
-    
-
-
-
-
-
-async function processSyncQueue(silent = false) {
-  if (!isEffectivelyOnline()) {
-    if (!silent) showToast('Sin conexión: cambios guardados localmente');
-    return;
-  }
-  if (state.syncQueue.length === 0) {
-    if (!silent) showToast('Todo está al día y sincronizado');
-    return;
-  }
-
-  const syncLabel = document.getElementById('syncBtnLabel');
-  syncLabel.textContent = 'Subiendo...';
-
-  if (state.gasUrl) {
-    try {
-      const response = await fetch(state.gasUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          batch: state.syncQueue,
-          items: state.items,
-          events: state.events,
-          eventItems: state.eventItems
-        })
-      });
-
-      const data = await response.json();
-      if (data.status !== 'ok') throw new Error(data.message || 'Error en servidor');
-
-      // Reemplaza las fotos Base64 locales por las URLs permanentes de Google Drive
-      if (Array.isArray(data.items)) {
-        for (const updatedItem of data.items) {
-          await dbPut('items', updatedItem);
-        }
-        state.items = await dbGetAll('items');
+    async function processSyncQueue(silent = false) {
+      if (!isEffectivelyOnline()) {
+        if (!silent) showToast('Sin conexión: cambios guardados localmente');
+        return;
+      }
+      if (state.syncQueue.length === 0) {
+        if (!silent) showToast('Todo está al día y sincronizado');
+        return;
       }
 
-      await dbClear('syncQueue');
-      state.syncQueue = [];
-      renderAll();
-      showToast('Sincronizado con Google Sheets y Drive');
-    } catch (err) {
-      showToast('Error al sincronizar: ' + err.message);
+      const syncLabel = document.getElementById('syncBtnLabel');
+      syncLabel.textContent = 'Subiendo...';
+
+      if (state.gasUrl) {
+        try {
+          const response = await fetch(state.gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              batch: state.syncQueue,
+              items: state.items,
+              events: state.events,
+              eventItems: state.eventItems
+            })
+          });
+
+          const data = await response.json();
+          if (data.status !== 'ok') throw new Error(data.message || 'Error en servidor');
+
+          // Reemplazar las fotos Base64 locales por los enlaces permanentes de Drive
+          if (Array.isArray(data.items)) {
+            for (const updatedItem of data.items) {
+              await dbPut('items', updatedItem);
+            }
+            state.items = await dbGetAll('items');
+          }
+
+          await dbClear('syncQueue');
+          state.syncQueue = [];
+          renderAll();
+          showToast('Sincronizado con Google Sheets y Drive');
+        } catch (err) {
+          showToast('Error al sincronizar: ' + err.message);
+        }
+      } else {
+        await new Promise(r => setTimeout(r, 400));
+        await dbClear('syncQueue');
+        state.syncQueue = [];
+        showToast('Cola local limpia (pega tu URL /exec en Eventos y Sync)');
+      }
+
+      syncLabel.textContent = 'Sync';
+      updateNetworkUI();
+      renderSyncQueue();
     }
-  } else {
-    await new Promise(r => setTimeout(r, 400));
-    await dbClear('syncQueue');
-    state.syncQueue = [];
-    showToast('Cola local limpia (pega tu URL /exec en Eventos y Sync)');
-  }
 
-  syncLabel.textContent = 'Sync';
-  updateNetworkUI();
-  renderSyncQueue();
-}
+    async function pullFromGoogleDrive() {
+      if (!state.gasUrl) {
+        showToast('Primero guarda la URL de Google Apps Script');
+        return;
+      }
+      if (!isEffectivelyOnline()) {
+        showToast('Necesitas internet para descargar desde Drive');
+        return;
+      }
+      try {
+        showToast('Descargando datos desde Google Sheets...');
+        const res = await fetch(state.gasUrl);
+        const data = await res.json();
+        if (data.status !== 'ok') throw new Error(data.message || 'Error leyendo Drive');
 
-// Descarga el inventario y eventos desde Google Sheets (doGet) hacia IndexedDB
-async function pullFromGoogleDrive() {
-  if (!state.gasUrl) {
-    showToast('Primero guarda la URL de Google Apps Script');
-    return;
-  }
-  if (!isEffectivelyOnline()) {
-    showToast('Necesitas internet para descargar desde Drive');
-    return;
-  }
-  try {
-    showToast('Descargando datos desde Google Sheets...');
-    const res = await fetch(state.gasUrl);
-    const data = await res.json();
-    if (data.status !== 'ok') throw new Error(data.message);
+        localStorage.setItem('gc_initialized', '1');
+        await dbClear('items');
+        await dbClear('events');
+        await dbClear('eventItems');
+        await dbClear('syncQueue');
 
-    await dbClear('items');
-    await dbClear('events');
-    await dbClear('eventItems');
+        for (const it of (data.items || [])) await dbPut('items', it);
+        for (const ev of (data.events || [])) await dbPut('events', ev);
+        for (const lk of (data.eventItems || [])) await dbPut('eventItems', lk);
 
-    for (const it of (data.items || [])) await dbPut('items', it);
-    for (const ev of (data.events || [])) await dbPut('events', ev);
-    for (const lk of (data.eventItems || [])) await dbPut('eventItems', lk);
-
-    await loadStateFromDB();
-    renderAll();
-    showToast('Inventario actualizado desde Google Drive');
-  } catch (err) {
-    showToast('No se pudo descargar: ' + err.message);
-  }
-}
-
-
-
-
-
-
-
+        await loadStateFromDB();
+        renderAll();
+        showToast('Inventario descargado desde Google Drive');
+      } catch (err) {
+        showToast('No se pudo descargar: ' + err.message);
+      }
+    }
 
     function updateNetworkUI() {
       const online = isEffectivelyOnline();
@@ -1463,7 +1497,6 @@ async function pullFromGoogleDrive() {
         return item ? { link, item } : null;
       }).filter(Boolean);
 
-      // Cálculo de progreso y faltantes
       const total = enriched.length;
       const idaCount = enriched.filter(x => x.link.checkIda).length;
       const regresoCount = enriched.filter(x => x.link.checkRegreso).length;
@@ -1483,7 +1516,6 @@ async function pullFromGoogleDrive() {
       fill.style.width = `${Math.min(100, pct)}%`;
       fill.style.backgroundColor = isIda ? 'var(--ida)' : 'var(--regreso)';
 
-      // Banner de alerta en modo regreso
       const alertBox = document.getElementById('missingAlert');
       const showAlert = !isIda && missingItems.length > 0;
       alertBox.classList.toggle('visible', showAlert);
@@ -1491,7 +1523,6 @@ async function pullFromGoogleDrive() {
       const toggleBtn = document.getElementById('toggleMissingFilterBtn');
       toggleBtn.textContent = state.onlyMissing ? 'Mostrar todos' : `Ver solo faltantes (${missingItems.length})`;
 
-      // Chips de categorías
       const categories = ['Todas', ...new Set(enriched.map(x => x.item.category))];
       if (!categories.includes(state.checklistCategory)) state.checklistCategory = 'Todas';
 
@@ -1507,7 +1538,6 @@ async function pullFromGoogleDrive() {
         chipsWrap.appendChild(btn);
       });
 
-      // Filtrado
       let filtered = enriched.filter(({ link, item }) => {
         if (state.checklistCategory !== 'Todas' && item.category !== state.checklistCategory) return false;
         if (!isIda && state.onlyMissing && !(link.checkIda && !link.checkRegreso)) return false;
@@ -1520,13 +1550,12 @@ async function pullFromGoogleDrive() {
 
       if (!filtered.length) {
         container.innerHTML = `<div class="empty-state">
-          <p style="font-weight:700; color:var(--text); margin-bottom:6px;">No hay equipos para mostrar con este filtro</p>
-          <p style="font-size:0.84rem;">Usa "+ Añadir a lista" para agregar equipos desde tu inventario o crear uno nuevo.</p>
+          <p style="font-weight:700; color:var(--text); margin-bottom:6px;">No hay equipos para mostrar aquí</p>
+          <p style="font-size:0.84rem;">Usa "+ Añadir a lista" para agregar equipos desde tu inventario o crea uno nuevo.</p>
         </div>`;
         return;
       }
 
-      // Agrupar por categoría
       const groups = {};
       filtered.forEach(entry => {
         const cat = entry.item.category || 'General';
@@ -1624,7 +1653,10 @@ async function pullFromGoogleDrive() {
 
       container.innerHTML = '';
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No hay artículos registrados en esta categoría.</div>`;
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <p style="font-weight:700; color:var(--text); margin-bottom:6px;">Tu catálogo está vacío</p>
+          <p style="font-size:0.84rem;">Toca "+ Nuevo equipo" arriba para tomarle foto a tus cosas y registrarlas por categoría.</p>
+        </div>`;
         return;
       }
 
@@ -1644,7 +1676,7 @@ async function pullFromGoogleDrive() {
             </div>
             <div class="item-note">${escapeHtml(item.notes || 'Sin notas')}</div>
           </div>
-          <div style="display:flex; flex-direction:column; gap:5px;">
+          <div class="card-actions-col">
             <button class="btn-icon btn-edit" title="Editar">✎</button>
             <button class="btn-icon btn-del" style="color:#f87171;" title="Eliminar">🗑</button>
           </div>
@@ -1672,7 +1704,7 @@ async function pullFromGoogleDrive() {
         row.style.padding = '12px';
         row.style.border = isCurrent ? '1px solid var(--primary)' : '1px solid var(--border)';
         row.innerHTML = `
-          <div>
+          <div style="min-width:0; flex:1;">
             <div style="font-weight:700; font-size:0.9rem; color:var(--text);">
               ${escapeHtml(ev.name)} ${isCurrent ? '<span style="color:var(--primary); font-size:0.75rem;">(Activo)</span>' : ''}
             </div>
@@ -1680,7 +1712,7 @@ async function pullFromGoogleDrive() {
               📅 ${ev.date} · 📍 ${escapeHtml(ev.place || 'Sin ubicación')} · Equipos: ${links.length} (Ida: ${ida} | Regreso: ${reg}${missing ? ` | <strong style="color:#f87171;">Faltan: ${missing}</strong>` : ''})
             </div>
           </div>
-          <div style="display:flex; gap:6px;">
+          <div style="display:flex; gap:6px; flex-shrink:0;">
             <button class="btn btn-secondary btn-sm btn-open-ev">Abrir</button>
             <button class="btn btn-danger btn-sm btn-del-ev">✕</button>
           </div>
@@ -1707,8 +1739,8 @@ async function pullFromGoogleDrive() {
         const div = document.createElement('div');
         div.className = 'queue-item';
         div.innerHTML = `
-          <span><strong>${escapeHtml(q.action)}</strong> · ${escapeHtml(q.payload.summary || '')}</span>
-          <span style="color:var(--regreso); font-weight:700;">${q.timestamp}</span>
+          <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><strong>${escapeHtml(q.action)}</strong> · ${escapeHtml(q.payload.summary || '')}</span>
+          <span style="color:var(--regreso); font-weight:700; flex-shrink:0;">${q.timestamp}</span>
         `;
         container.appendChild(div);
       });
@@ -1747,7 +1779,6 @@ async function pullFromGoogleDrive() {
       renderEventsTab();
     }
 
-    // Formulario de Equipo (Crear / Editar + Compresión de Foto)
     document.getElementById('itemPhotoInput').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -1763,6 +1794,7 @@ async function pullFromGoogleDrive() {
 
     document.getElementById('itemForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      localStorage.setItem('gc_initialized', '1');
       const editId = document.getElementById('editItemId').value;
       const name = document.getElementById('itemNameInput').value.trim();
       const category = document.getElementById('itemCategoryInput').value.trim() || 'General';
@@ -1845,7 +1877,7 @@ async function pullFromGoogleDrive() {
     }
 
     async function deleteInventoryItem(itemId) {
-      if (!confirm('¿Eliminar este equipo del catálogo y de los eventos?')) return;
+      localStorage.setItem('gc_initialized', '1');
       await dbDelete('items', itemId);
       const relatedLinks = state.eventItems.filter(l => l.itemId === itemId);
       for (const lk of relatedLinks) await dbDelete('eventItems', lk.id);
@@ -1855,7 +1887,6 @@ async function pullFromGoogleDrive() {
       showToast('Equipo eliminado');
     }
 
-    // Modal de Asignar Equipos Existentes al Evento
     function openAssignModal() {
       if (!state.activeEventId) {
         showToast('Primero crea o selecciona un evento');
@@ -1877,13 +1908,18 @@ async function pullFromGoogleDrive() {
       );
 
       container.innerHTML = '';
+      if (!candidates.length) {
+        container.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:0.84rem;">No hay equipos en tu catálogo. Toca "+ Nuevo" para crear uno.</div>`;
+        return;
+      }
+
       candidates.forEach(item => {
         const added = alreadyIds.has(item.id);
         const row = document.createElement('div');
         row.className = 'queue-item';
         row.innerHTML = `
-          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-            <img src="${item.photo}" style="width:42px; height:42px; border-radius:8px; object-fit:cover;" />
+          <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+            <img src="${item.photo}" style="width:42px; height:42px; border-radius:8px; object-fit:cover; flex-shrink:0;" />
             <div style="min-width:0;">
               <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.name)}</div>
               <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(item.category)} · Stock: ${item.qty}</div>
@@ -1919,7 +1955,6 @@ async function pullFromGoogleDrive() {
       });
     }
 
-    // Gestión de Eventos
     function openNewEventModal() {
       document.getElementById('eventForm').reset();
       document.getElementById('eventDateInput').value = new Date().toISOString().split('T')[0];
@@ -1931,6 +1966,7 @@ async function pullFromGoogleDrive() {
 
     document.getElementById('eventForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      localStorage.setItem('gc_initialized', '1');
       const name = document.getElementById('eventNameInput').value.trim();
       const date = document.getElementById('eventDateInput').value;
       const place = document.getElementById('eventPlaceInput').value.trim();
@@ -1974,7 +2010,6 @@ async function pullFromGoogleDrive() {
         showToast('Debe existir al menos un evento activo');
         return;
       }
-      if (!confirm('¿Eliminar este evento y su checklist?')) return;
       await dbDelete('events', eventId);
       const links = state.eventItems.filter(l => l.eventId === eventId);
       for (const lk of links) await dbDelete('eventItems', lk.id);
@@ -2016,11 +2051,10 @@ async function pullFromGoogleDrive() {
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
       })[m]);
     }
 
-    // Listeners de controles
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
@@ -2065,7 +2099,6 @@ async function pullFromGoogleDrive() {
     document.getElementById('openEventModalBtn').addEventListener('click', openNewEventModal);
     document.getElementById('quickNewEventBtn').addEventListener('click', openNewEventModal);
 
-    // Red y Sincronización
     document.getElementById('netToggleBtn').addEventListener('click', () => {
       state.simulatedOffline = !state.simulatedOffline;
       updateNetworkUI();
@@ -2078,6 +2111,7 @@ async function pullFromGoogleDrive() {
     });
 
     document.getElementById('syncNowBtn').addEventListener('click', () => processSyncQueue(false));
+    document.getElementById('pullDriveBtn').addEventListener('click', pullFromGoogleDrive);
 
     window.addEventListener('online', () => {
       updateNetworkUI();
@@ -2106,8 +2140,18 @@ async function pullFromGoogleDrive() {
       a.click();
     });
 
+    document.getElementById('clearAllBtn').addEventListener('click', async () => {
+      localStorage.setItem('gc_initialized', '1');
+      await dbClear('items');
+      await dbClear('eventItems');
+      await dbClear('syncQueue');
+      await loadStateFromDB();
+      renderAll();
+      showToast('Catálogo vaciado. Ya puedes crear tus equipos');
+    });
+
     document.getElementById('resetDemoBtn').addEventListener('click', async () => {
-      if (!confirm('¿Borrar datos actuales y restaurar los equipos de ejemplo?')) return;
+      localStorage.removeItem('gc_initialized');
       await dbClear('items');
       await dbClear('events');
       await dbClear('eventItems');
@@ -2118,7 +2162,6 @@ async function pullFromGoogleDrive() {
       showToast('Datos de ejemplo restaurados');
     });
 
-    // Arranque de la aplicación
     (async function init() {
       await openDatabase();
       await seedDemoDataIfEmpty();

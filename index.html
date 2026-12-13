@@ -1377,7 +1377,7 @@
           const data = await response.json();
           if (data.status !== 'ok') throw new Error(data.message || 'Error en servidor');
 
-          // Reemplazar las fotos Base64 locales por los enlaces permanentes de Drive
+          // Reemplaza fotos Base64 locales por enlaces permanentes de Drive
           if (Array.isArray(data.items)) {
             for (const updatedItem of data.items) {
               await dbPut('items', updatedItem);
@@ -1767,6 +1767,10 @@
       }
 
       await dbPut('eventItems', link);
+      await loadStateFromDB();
+      renderChecklist();
+      renderEventsTab();
+
       await enqueueSync(state.mode === 'ida' ? 'CHECK_IDA' : 'CHECK_REGRESO', {
         linkId: link.id,
         eventId: link.eventId,
@@ -1775,8 +1779,6 @@
         checkRegreso: link.checkRegreso,
         summary: `${item ? item.name : link.itemId} (${state.mode.toUpperCase()})`
       });
-      renderChecklist();
-      renderEventsTab();
     }
 
     document.getElementById('itemPhotoInput').addEventListener('change', async (e) => {
@@ -1811,8 +1813,13 @@
           existing.notes = notes;
           if (state.tempPhotoDataUrl) existing.photo = state.tempPhotoDataUrl;
           await dbPut('items', existing);
-          await enqueueSync('UPDATE_ITEM', { item: existing, summary: `Editado: ${name}` });
+
+          closeModal('itemModal');
+          await loadStateFromDB();
+          renderAll();
           showToast('Equipo actualizado');
+
+          await enqueueSync('UPDATE_ITEM', { item: existing, summary: `Editado: ${name}` });
         }
       } else {
         const newItem = {
@@ -1824,11 +1831,10 @@
           photo: state.tempPhotoDataUrl || makePlaceholderSvg(name, '#0ea5e9', '#1e293b')
         };
         await dbPut('items', newItem);
-        state.items.push(newItem);
-        await enqueueSync('CREATE_ITEM', { item: newItem, summary: `Nuevo: ${name}` });
 
+        let newLink = null;
         if (addToEvent && state.activeEventId) {
-          const newLink = {
+          newLink = {
             id: 'LNK-' + Date.now().toString().slice(-6),
             eventId: state.activeEventId,
             itemId: newItem.id,
@@ -1838,15 +1844,15 @@
             notes
           };
           await dbPut('eventItems', newLink);
-          state.eventItems.push(newLink);
-          await enqueueSync('ASSIGN_ITEM', { link: newLink, summary: `Asignado: ${name}` });
         }
-        showToast('Equipo guardado en catálogo');
-      }
 
-      closeModal('itemModal');
-      await loadStateFromDB();
-      renderAll();
+        closeModal('itemModal');
+        await loadStateFromDB();
+        renderAll();
+        showToast('Equipo guardado en catálogo');
+
+        await enqueueSync('CREATE_ITEM', { item: newItem, link: newLink, summary: `Nuevo: ${name}` });
+      }
     });
 
     function openNewItemModal() {
@@ -1881,10 +1887,12 @@
       await dbDelete('items', itemId);
       const relatedLinks = state.eventItems.filter(l => l.itemId === itemId);
       for (const lk of relatedLinks) await dbDelete('eventItems', lk.id);
-      await enqueueSync('DELETE_ITEM', { itemId, summary: `Eliminado ${itemId}` });
+
       await loadStateFromDB();
       renderAll();
       showToast('Equipo eliminado');
+
+      await enqueueSync('DELETE_ITEM', { itemId, summary: `Eliminado ${itemId}` });
     }
 
     function openAssignModal() {
@@ -1930,13 +1938,16 @@
           </button>
         `;
         row.querySelector('button').onclick = async () => {
+          const summaryMsg = added ? `Quitado: ${item.name}` : `Añadido: ${item.name}`;
+          const actionType = added ? 'UNASSIGN_ITEM' : 'ASSIGN_ITEM';
+          let newLink = null;
+
           if (added) {
             const lk = state.eventItems.find(l => l.eventId === state.activeEventId && l.itemId === item.id);
             if (lk) await dbDelete('eventItems', lk.id);
-            await enqueueSync('UNASSIGN_ITEM', { itemId: item.id, summary: `Quitado: ${item.name}` });
           } else {
-            const newLink = {
-              id: 'LNK-' + Date.now().toString().slice(-6) + Math.floor(Math.random()*90),
+            newLink = {
+              id: 'LNK-' + Date.now().toString().slice(-6) + Math.floor(Math.random() * 90),
               eventId: state.activeEventId,
               itemId: item.id,
               qty: item.qty,
@@ -1945,11 +1956,16 @@
               notes: item.notes || ''
             };
             await dbPut('eventItems', newLink);
-            await enqueueSync('ASSIGN_ITEM', { link: newLink, summary: `Añadido: ${item.name}` });
           }
+
           await loadStateFromDB();
           renderAssignList();
           renderAll();
+
+          await enqueueSync(
+            actionType,
+            newLink ? { link: newLink, summary: summaryMsg } : { itemId: item.id, summary: summaryMsg }
+          );
         };
         container.appendChild(row);
       });
@@ -1979,13 +1995,12 @@
         place
       };
       await dbPut('events', newEvent);
-      await enqueueSync('CREATE_EVENT', { event: newEvent, summary: `Evento: ${name}` });
 
       if (copyFromId) {
         const sourceLinks = state.eventItems.filter(l => l.eventId === copyFromId);
         for (const src of sourceLinks) {
           const cloned = {
-            id: 'LNK-' + Date.now().toString().slice(-5) + Math.floor(Math.random()*999),
+            id: 'LNK-' + Date.now().toString().slice(-5) + Math.floor(Math.random() * 999),
             eventId: newEvent.id,
             itemId: src.itemId,
             qty: src.qty,
@@ -2003,6 +2018,8 @@
       await loadStateFromDB();
       renderAll();
       showToast('Evento creado y seleccionado');
+
+      await enqueueSync('CREATE_EVENT', { event: newEvent, summary: `Evento: ${name}` });
     });
 
     async function deleteEvent(eventId) {
@@ -2013,10 +2030,12 @@
       await dbDelete('events', eventId);
       const links = state.eventItems.filter(l => l.eventId === eventId);
       for (const lk of links) await dbDelete('eventItems', lk.id);
-      await enqueueSync('DELETE_EVENT', { eventId, summary: `Evento eliminado ${eventId}` });
+
       await loadStateFromDB();
       renderAll();
       showToast('Evento eliminado');
+
+      await enqueueSync('DELETE_EVENT', { eventId, summary: `Evento eliminado ${eventId}` });
     }
 
     function openPhotoLightbox(item, link = null) {
@@ -2141,7 +2160,7 @@
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `gearcheck-respaldo-${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `gearcheck-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
     });
 
@@ -2153,6 +2172,7 @@
       await loadStateFromDB();
       renderAll();
       showToast('Catálogo vaciado. Ya puedes crear tus equipos');
+      await enqueueSync('CLEAR_ALL', { summary: 'Catálogo vaciado' });
     });
 
     document.getElementById('resetDemoBtn').addEventListener('click', async () => {
@@ -2165,6 +2185,7 @@
       await loadStateFromDB();
       renderAll();
       showToast('Datos de ejemplo restaurados');
+      await enqueueSync('RESET_DEMO', { summary: 'Datos de ejemplo restaurados' });
     });
 
     (async function init() {

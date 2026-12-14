@@ -19,6 +19,8 @@
       --text-muted: #94a3b8;
       --primary: #38bdf8;
       --primary-dark: #0284c7;
+      --accent: #a78bfa;
+      --accent-bg: rgba(167, 139, 250, 0.14);
       --ida: #10b981;
       --ida-bg: rgba(16, 185, 129, 0.14);
       --regreso: #f59e0b;
@@ -188,7 +190,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* EVENT BAR */
+    /* EVENT BAR & SUB-SWITCHERS */
     .event-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -225,7 +227,7 @@
       border-color: var(--primary);
     }
 
-    /* PHASE SWITCHER (IDA vs REGRESO) */
+    /* PHASE SWITCHER (IDA vs REGRESO) & SUBTABS */
     .phase-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -234,6 +236,11 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .event-bar .phase-switch {
+      margin-bottom: 0;
     }
 
     .phase-btn {
@@ -262,6 +269,12 @@
       background: var(--regreso-bg);
       color: var(--regreso);
       box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45);
+    }
+
+    .phase-btn.active.primary {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4);
     }
 
     /* PROGRESS BAR */
@@ -322,7 +335,7 @@
     .toolbar {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       width: 100%;
       flex-wrap: wrap;
     }
@@ -330,6 +343,20 @@
     .search-wrap {
       flex: 1 1 180px;
       min-width: 0;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .filter-row select {
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      background: var(--surface);
     }
 
     .chips-scroll {
@@ -365,6 +392,39 @@
       background: var(--primary);
       color: #0b0f19;
       border-color: var(--primary);
+    }
+
+    /* MULTI-SELECT CATEGORY CHIPS IN FORM */
+    .multi-chips-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 44px;
+    }
+
+    .cat-select-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+
+    .cat-select-chip.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     /* ITEM CARDS */
@@ -441,8 +501,8 @@
     }
 
     .thumb-btn {
-      width: 60px;
-      height: 60px;
+      width: 62px;
+      height: 62px;
       border-radius: 10px;
       overflow: hidden;
       background: var(--surface-2);
@@ -487,10 +547,10 @@
     .item-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       margin-top: 3px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
     }
 
@@ -501,6 +561,36 @@
       padding: 1px 7px;
       border-radius: 6px;
       font-weight: 700;
+    }
+
+    .pill-cat {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .pill-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent-bg);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 4px;
+      max-width: 100%;
+      cursor: pointer;
+    }
+
+    .pill-container span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .pill-status {
@@ -520,7 +610,7 @@
     }
 
     .item-note {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
       margin-top: 3px;
       white-space: nowrap;
@@ -584,6 +674,12 @@
 
     .btn-primary:hover {
       background: #7dd3fc;
+    }
+
+    .btn-accent {
+      background: var(--accent-bg);
+      color: #ddd6fe;
+      border: 1px solid rgba(167, 139, 250, 0.4);
     }
 
     .btn-secondary {
@@ -710,6 +806,12 @@
       margin-bottom: 5px;
     }
 
+    .optional-hint {
+      font-weight: 400;
+      font-size: 0.72rem;
+      opacity: 0.8;
+    }
+
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -719,7 +821,7 @@
     .camera-box {
       border: 2px dashed var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
       text-align: center;
       background: var(--surface-2);
       cursor: pointer;
@@ -727,7 +829,7 @@
 
     .camera-preview {
       width: 100%;
-      max-height: 210px;
+      max-height: 190px;
       object-fit: contain;
       border-radius: 10px;
       margin-top: 10px;
@@ -748,7 +850,7 @@
     /* LIGHTBOX */
     .lightbox-img {
       width: 100%;
-      max-height: 65vh;
+      max-height: 58vh;
       object-fit: contain;
       border-radius: 12px;
       background: #000;
@@ -874,7 +976,7 @@
 
         <div class="progress-box">
           <div class="progress-meta">
-            <span id="progressLabel">Cargados para salir: 0 de 0</span>
+            <span id="progressLabel">Listos para salir: 0 de 0</span>
             <span id="progressPercent">0%</span>
           </div>
           <div class="progress-track">
@@ -898,21 +1000,56 @@
         <button class="btn btn-primary" id="openAssignModalBtn">+ Añadir a lista</button>
       </div>
 
+      <div class="filter-row">
+        <select id="checklistContainerFilter" aria-label="Filtrar por maleta o contenedor">
+          <option value="">📦 Todas las ubicaciones / maletas</option>
+        </select>
+      </div>
+
       <div class="chips-scroll" id="checklistCategoryChips"></div>
       <div id="checklistContainer"></div>
     </section>
 
-    <!-- TAB 2: INVENTARIO MAESTRO -->
+    <!-- TAB 2: INVENTARIO MAESTRO Y CONTENEDORES -->
     <section id="tab-inventory" class="tab-section">
-      <div class="toolbar">
-        <div class="search-wrap">
-          <input type="text" id="inventorySearch" placeholder="Buscar en el catálogo general..." />
-        </div>
-        <button class="btn btn-primary" id="openNewItemModalBtn">+ Nuevo equipo</button>
+      <div class="phase-switch">
+        <button class="phase-btn active primary" id="btnInvSubItems">
+          Equipos (<span id="invItemsCountBadge">0</span>)
+        </button>
+        <button class="phase-btn" id="btnInvSubContainers">
+          📦 Maletas y Contenedores (<span id="invContainersCountBadge">0</span>)
+        </button>
       </div>
 
-      <div class="chips-scroll" id="inventoryCategoryChips"></div>
-      <div id="inventoryContainer" class="cards-grid"></div>
+      <!-- SUBVISTA A: EQUIPOS -->
+      <div id="invItemsView">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input type="text" id="inventorySearch" placeholder="Buscar en el catálogo general..." />
+          </div>
+          <button class="btn btn-primary" id="openNewItemModalBtn">+ Nuevo equipo</button>
+        </div>
+
+        <div class="filter-row">
+          <select id="inventoryContainerFilter" aria-label="Filtrar por contenedor">
+            <option value="">📦 Todas las ubicaciones / maletas</option>
+          </select>
+        </div>
+
+        <div class="chips-scroll" id="inventoryCategoryChips"></div>
+        <div id="inventoryContainer" class="cards-grid"></div>
+      </div>
+
+      <!-- SUBVISTA B: CONTENEDORES / MALETAS ANIDADAS -->
+      <div id="invContainersView" style="display:none;">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input type="text" id="containerSearch" placeholder="Buscar pana, maleta, bolso o caja..." />
+          </div>
+          <button class="btn btn-primary" id="openNewContainerModalBtn">+ Nuevo contenedor</button>
+        </div>
+        <div id="containersListContainer" class="cards-grid"></div>
+      </div>
     </section>
 
     <!-- TAB 3: EVENTOS Y SINCRONIZACIÓN -->
@@ -931,7 +1068,7 @@
           <span id="queueCounterPill" class="category-count">0 pendientes</span>
         </h3>
         <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
-          Todos los cambios y fotos comprimidas se guardan al instante en el dispositivo. Cuando tengas señal, se envían a tu Google Sheets y carpeta de Drive.
+          Todos los cambios y fotos ligeras (~50 KB) se guardan en el dispositivo y se sincronizan automáticamente con Google Sheets y Drive para todos los usuarios.
         </p>
         <div class="form-group">
           <label for="gasUrlInput">URL Web App de Google Apps Script</label>
@@ -942,10 +1079,9 @@
         </div>
         <div id="syncQueueContainer"></div>
         <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" id="pullDriveBtn">Descargar desde Drive</button>
+          <button class="btn btn-primary btn-sm" id="pullDriveBtn">Actualizar desde Drive</button>
           <button class="btn btn-secondary btn-sm" id="exportBackupBtn">Exportar respaldo JSON</button>
-          <button class="btn btn-danger btn-sm" id="clearAllBtn">Vaciar catálogo (Empezar en blanco)</button>
-          <button class="btn btn-secondary btn-sm" id="resetDemoBtn">Restaurar datos de ejemplo</button>
+          <button class="btn btn-danger btn-sm" id="clearAllBtn">Vaciar catálogo completo</button>
         </div>
       </div>
     </section>
@@ -977,11 +1113,17 @@
       </div>
       <form id="itemForm">
         <input type="hidden" id="editItemId" />
+
         <div class="form-group">
-          <label>Fotografía del equipo (Cámara o Galería)</label>
+          <label for="itemNameInput">Nombre del artículo *</label>
+          <input type="text" id="itemNameInput" placeholder="Ej. Cable XLR 10m, Consola Midas MR18..." required />
+        </div>
+
+        <div class="form-group">
+          <label>Fotografía del equipo <span class="optional-hint">(opcional · compresión ~50 KB)</span></label>
           <div class="camera-box" onclick="document.getElementById('itemPhotoInput').click()">
-            <div style="font-weight:700; color:var(--primary); font-size:0.9rem;">📷 Tomar foto o seleccionar imagen</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:3px;">Se optimiza automáticamente (máx. 900 px)</div>
+            <div style="font-weight:700; color:var(--primary); font-size:0.88rem;">📷 Tomar foto o seleccionar imagen</div>
+            <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">Ligera y rápida para sincronizar al instante</div>
             <img id="itemPhotoPreview" class="camera-preview" alt="Vista previa" />
             <div id="compressionInfo" class="compression-tag" style="display:none;"></div>
           </div>
@@ -989,25 +1131,33 @@
         </div>
 
         <div class="form-group">
-          <label for="itemNameInput">Nombre del artículo *</label>
-          <input type="text" id="itemNameInput" placeholder="Ej. Consola Midas MR18, Cable XLR 10m..." required />
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="itemCategoryInput">Categoría *</label>
-            <input type="text" id="itemCategoryInput" list="categorySuggestions" placeholder="Ej. Audio, Cables..." required />
-            <datalist id="categorySuggestions"></datalist>
-          </div>
-          <div class="form-group">
-            <label for="itemQtyInput">Cantidad disponible</label>
-            <input type="number" id="itemQtyInput" min="1" value="1" required />
+          <label>Categorías / Para qué se ocupa <span class="optional-hint">(opcional · puedes elegir varias)</span></label>
+          <div id="itemCategoriesChipsBox" class="multi-chips-box"></div>
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <input type="text" id="newCategoryTagInput" placeholder="Nueva categoría (ej. Podcast, En vivo)..." />
+            <button type="button" class="btn btn-secondary btn-sm" id="addCategoryTagBtn">+ Añadir</button>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="itemNotesInput">Identificador / Estuche / Notas</label>
-          <input type="text" id="itemNotesInput" placeholder="Ej. Maleta negra #2, cinta azul en conector" />
+          <label for="itemContainerSelect">Dónde va guardado (Maleta / Pana / Caja) <span class="optional-hint">(opcional)</span></label>
+          <div style="display:flex; gap:6px;">
+            <select id="itemContainerSelect">
+              <option value="">-- Sin ubicación asignada --</option>
+            </select>
+            <button type="button" class="btn btn-accent btn-sm" id="quickCreateContainerBtn" style="white-space:nowrap;">+ Crear</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemQtyInput">Cantidad <span class="optional-hint">(opcional)</span></label>
+            <input type="number" id="itemQtyInput" min="1" value="1" placeholder="1" />
+          </div>
+          <div class="form-group">
+            <label for="itemNotesInput">Notas / Identificador <span class="optional-hint">(opcional)</span></label>
+            <input type="text" id="itemNotesInput" placeholder="Ej. Cinta azul, estuche #2" />
+          </div>
         </div>
 
         <div class="form-group" id="autoAddEventWrap">
@@ -1025,6 +1175,52 @@
     </div>
   </div>
 
+  <!-- MODAL: CREAR / EDITAR CONTENEDOR O SUBGRUPO ANIDADO -->
+  <div class="modal-backdrop" id="containerModal" style="z-index:70;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="containerModalTitle">Nuevo Contenedor / Maleta</h2>
+        <button class="btn-icon" onclick="closeModal('containerModal')">✕</button>
+      </div>
+      <form id="containerForm">
+        <input type="hidden" id="editContainerId" />
+
+        <div class="form-group">
+          <label for="containerNameInput">Nombre del contenedor / maleta / bolso *</label>
+          <input type="text" id="containerNameInput" placeholder="Ej. Pana azul grande, Bolso negro, Caja herramientas..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="containerParentSelect">Va dentro de otro contenedor <span class="optional-hint">(opcional · para crear subgrupos)</span></label>
+          <select id="containerParentSelect">
+            <option value="">-- Ninguno (Contenedor principal) --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Fotografía del contenedor <span class="optional-hint">(opcional · compresión ~50 KB)</span></label>
+          <div class="camera-box" onclick="document.getElementById('containerPhotoInput').click()">
+            <div style="font-weight:700; color:var(--accent); font-size:0.88rem;">📷 Tomar foto de la maleta, pana o caja</div>
+            <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">Ayuda a identificar visualmente dónde va cada equipo</div>
+            <img id="containerPhotoPreview" class="camera-preview" alt="Vista previa contenedor" />
+            <div id="containerCompressionInfo" class="compression-tag" style="display:none;"></div>
+          </div>
+          <input type="file" id="containerPhotoInput" accept="image/*" capture="environment" style="display:none;" />
+        </div>
+
+        <div class="form-group">
+          <label for="containerNotesInput">Descripción o ubicación interna <span class="optional-hint">(opcional)</span></label>
+          <input type="text" id="containerNotesInput" placeholder="Ej. Bolsillo lateral izquierdo, tapa amarilla..." />
+        </div>
+
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('containerModal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar contenedor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: AÑADIR DEL INVENTARIO AL EVENTO -->
   <div class="modal-backdrop" id="assignModal">
     <div class="modal">
@@ -1033,7 +1229,7 @@
         <button class="btn-icon" onclick="closeModal('assignModal')">✕</button>
       </div>
       <div style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <input type="text" id="assignSearchInput" placeholder="Filtrar catálogo..." />
+        <input type="text" id="assignSearchInput" placeholder="Filtrar por nombre, categoría o maleta..." />
         <button class="btn btn-primary btn-sm" id="createFromAssignBtn" style="white-space:nowrap;">+ Nuevo</button>
       </div>
       <div id="assignListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:55vh; overflow-y:auto;"></div>
@@ -1050,20 +1246,20 @@
       <form id="eventForm">
         <div class="form-group">
           <label for="eventNameInput">Nombre del evento *</label>
-          <input type="text" id="eventNameInput" placeholder="Ej. Concierto Teatro Municipal" required />
+          <input type="text" id="eventNameInput" placeholder="Ej. Transmisión en Vivo · Auditorio" required />
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="eventDateInput">Fecha *</label>
-            <input type="date" id="eventDateInput" required />
+            <label for="eventDateInput">Fecha <span class="optional-hint">(opcional)</span></label>
+            <input type="date" id="eventDateInput" />
           </div>
           <div class="form-group">
-            <label for="eventPlaceInput">Lugar</label>
+            <label for="eventPlaceInput">Lugar <span class="optional-hint">(opcional)</span></label>
             <input type="text" id="eventPlaceInput" placeholder="Ej. Salón Principal" />
           </div>
         </div>
         <div class="form-group">
-          <label for="copyFromEventSelect">Copiar checklist base de (opcional)</label>
+          <label for="copyFromEventSelect">Copiar checklist base de <span class="optional-hint">(opcional)</span></label>
           <select id="copyFromEventSelect">
             <option value="">-- Lista vacía --</option>
           </select>
@@ -1076,39 +1272,49 @@
     </div>
   </div>
 
-  <!-- MODAL: VISOR DE FOTO (LIGHTBOX) -->
+  <!-- MODAL: VISOR DE FOTO (LIGHTBOX EQUIPO O CONTENEDOR) -->
   <div class="modal-backdrop" id="photoModal" onclick="if(event.target===this) closeModal('photoModal')">
     <div class="modal" style="max-width:560px;">
       <div class="modal-header">
-        <h2 id="photoModalTitle">Detalle del equipo</h2>
+        <h2 id="photoModalTitle">Detalle</h2>
         <button class="btn-icon" onclick="closeModal('photoModal')">✕</button>
       </div>
-      <img id="photoModalImg" class="lightbox-img" alt="Foto ampliada" />
+      <img id="photoModalImg" class="lightbox-img" alt="Foto ampliada" referrerpolicy="no-referrer" />
       <p id="photoModalDesc" style="margin-top:10px; font-size:0.86rem; color:var(--text-muted);"></p>
+      <div id="photoModalExtraAction" style="margin-top:10px;"></div>
     </div>
   </div>
 
   <script>
     /* ==========================================================================
-       1. MOTOR DE BASE DE DATOS LOCAL (IndexedDB) + COLA DE SINCRONIZACIÓN
+       1. BASE DE DATOS LOCAL (IndexedDB v2) Y ESTADO GLOBAL
        ========================================================================== */
     const DB_NAME = 'GearCheckProDB';
-    const DB_VERSION = 1;
+    const DB_VERSION = 2;
     let db = null;
+
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzpsLiPizTccl48PdLmMvBZQQiVcVo-2wJ_bas5cdryD4RFETKog1w5ez0wenoWqM3seA/exec';
 
     const state = {
       items: [],
+      containers: [],
       events: [],
       eventItems: [],
       syncQueue: [],
       activeEventId: localStorage.getItem('gc_active_event') || '',
       mode: 'ida', // 'ida' | 'regreso'
+      invSubTab: 'items', // 'items' | 'containers'
       checklistCategory: 'Todas',
+      checklistContainerFilter: '',
       inventoryCategory: 'Todas',
+      inventoryContainerFilter: '',
       onlyMissing: false,
       simulatedOffline: false,
       tempPhotoDataUrl: '',
-      gasUrl: localStorage.getItem('gc_gas_url') || 'https://script.google.com/macros/s/AKfycbzpsLiPizTccl48PdLmMvBZQQiVcVo-2wJ_bas5cdryD4RFETKog1w5ez0wenoWqM3seA/exec'
+      tempContainerPhotoDataUrl: '',
+      selectedFormCategories: [],
+      creatingContainerFromItemModal: false,
+      gasUrl: localStorage.getItem('gc_gas_url') || DEFAULT_GAS_URL
     };
 
     function openDatabase() {
@@ -1118,6 +1324,9 @@
           const database = e.target.result;
           if (!database.objectStoreNames.contains('items')) {
             database.createObjectStore('items', { keyPath: 'id' });
+          }
+          if (!database.objectStoreNames.contains('containers')) {
+            database.createObjectStore('containers', { keyPath: 'id' });
           }
           if (!database.objectStoreNames.contains('events')) {
             database.createObjectStore('events', { keyPath: 'id' });
@@ -1174,20 +1383,100 @@
     }
 
     /* ==========================================================================
-       2. GENERADOR DE MINIATURAS SVG DE EJEMPLO Y COMPRESIÓN REAL POR CANVAS
+       2. HELPERS DE CATEGORÍAS MÚLTIPLES, CONTENEDORES ANIDADOS Y COMPRESIÓN ~50 KB
        ========================================================================== */
+    function normalizeCategories(raw) {
+      let arr = [];
+      if (Array.isArray(raw)) {
+        arr = raw;
+      } else if (typeof raw === 'string' && raw.trim() !== '') {
+        arr = raw.split(',');
+      }
+      const clean = [...new Set(arr.map(c => String(c || '').trim()).filter(Boolean))];
+      return clean.length > 0 ? clean : ['General'];
+    }
+
+    function getAllKnownCategories() {
+      const set = new Set();
+      state.items.forEach(it => {
+        normalizeCategories(it.categories || it.category).forEach(c => {
+          if (c !== 'General') set.add(c);
+        });
+      });
+      state.selectedFormCategories.forEach(c => {
+        if (c !== 'General') set.add(c);
+      });
+      return [...set].sort((a, b) => a.localeCompare(b));
+    }
+
+    function getContainerChain(containerId) {
+      const chain = [];
+      const visited = new Set();
+      let currId = containerId;
+      while (currId && !visited.has(currId)) {
+        visited.add(currId);
+        const found = state.containers.find(c => c.id === currId);
+        if (!found) break;
+        chain.unshift(found);
+        currId = found.parentId || '';
+      }
+      return chain;
+    }
+
+    function getContainerPathString(containerId) {
+      if (!containerId) return '';
+      const chain = getContainerChain(containerId);
+      return chain.map(c => c.name).join(' › ');
+    }
+
+    function getDescendantContainerIds(rootId) {
+      const result = new Set();
+      if (!rootId) return result;
+      const queue = [rootId];
+      while (queue.length > 0) {
+        const current = queue.shift();
+        if (result.has(current)) continue;
+        result.add(current);
+        state.containers.forEach(c => {
+          if (c.parentId === current && !result.has(c.id)) {
+            queue.push(c.id);
+          }
+        });
+      }
+      return result;
+    }
+
+    function itemMatchesContainerFilter(item, filterValue) {
+      if (!filterValue) return true;
+      if (filterValue === '__NONE__') return !item.containerId;
+      const allowed = getDescendantContainerIds(filterValue);
+      return allowed.has(item.containerId);
+    }
+
+    function getSortedContainersWithPaths(excludeIds = new Set()) {
+      return state.containers
+        .filter(c => !excludeIds.has(c.id))
+        .map(c => ({
+          ...c,
+          fullPath: getContainerPathString(c.id) || c.name
+        }))
+        .sort((a, b) => a.fullPath.localeCompare(b.fullPath));
+    }
+
     function makePlaceholderSvg(label, bg1, bg2) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+      const clean = String(label || 'EQ').trim() || 'EQ';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
-        <rect width="400" height="300" fill="url(#g)"/>
-        <circle cx="200" cy="125" r="44" fill="rgba(255,255,255,0.16)"/>
-        <text x="200" y="133" font-family="sans-serif" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle">${label.slice(0,2).toUpperCase()}</text>
-        <text x="200" y="210" font-family="sans-serif" font-size="18" font-weight="600" fill="rgba(255,255,255,0.9)" text-anchor="middle">${label}</text>
+        <rect width="320" height="240" fill="url(#g)"/>
+        <circle cx="160" cy="100" r="36" fill="rgba(255,255,255,0.16)"/>
+        <text x="160" y="108" font-family="sans-serif" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">${escapeHtml(clean.slice(0, 2).toUpperCase())}</text>
+        <text x="160" y="172" font-family="sans-serif" font-size="15" font-weight="600" fill="rgba(255,255,255,0.9)" text-anchor="middle">${escapeHtml(clean.slice(0, 22))}</text>
       </svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
-    function compressImageFile(file, maxSide = 900, quality = 0.78) {
+    // Compresión ligera: lado mayor <= 600 px y peso objetivo ~50 KB (siempre < 100 KB)
+    function compressImageFile(file, maxSide = 600, targetMaxKb = 60) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (event) => {
@@ -1204,13 +1493,38 @@
             }
 
             const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-            const approxKb = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
-            resolve({ dataUrl: compressedDataUrl, width, height, kb: approxKb });
+
+            const encodeAt = (w, h, q) => {
+              canvas.width = w;
+              canvas.height = h;
+              ctx.clearRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const url = canvas.toDataURL('image/jpeg', q);
+              const kb = Math.round((url.length * 3) / 4 / 1024);
+              return { url, kb };
+            };
+
+            let quality = 0.68;
+            let result = encodeAt(width, height, quality);
+
+            while (result.kb > targetMaxKb && quality > 0.26) {
+              quality = Math.max(0.26, quality - 0.08);
+              result = encodeAt(width, height, quality);
+            }
+
+            if (result.kb > 90) {
+              width = Math.round(width * 0.78);
+              height = Math.round(height * 0.78);
+              result = encodeAt(width, height, 0.45);
+            }
+
+            resolve({
+              dataUrl: result.url,
+              width,
+              height,
+              kb: result.kb
+            });
           };
           img.onerror = reject;
           img.src = event.target.result;
@@ -1221,104 +1535,17 @@
     }
 
     /* ==========================================================================
-       3. DATOS INICIALES DE EJEMPLO (SOLO LA PRIMERA VEZ)
+       3. CARGA LIMPIA DESDE INDEXEDDB Y SINCRONIZACIÓN CON GOOGLE DRIVE
        ========================================================================== */
-    async function seedDemoDataIfEmpty() {
-      if (localStorage.getItem('gc_initialized')) return;
-
-      const existingItems = await dbGetAll('items');
-      const existingEvents = await dbGetAll('events');
-      if (existingItems.length > 0 || existingEvents.length > 0) {
-        localStorage.setItem('gc_initialized', '1');
-        return;
-      }
-
-      const demoItems = [
-        {
-          id: 'ITM-01',
-          name: 'Consola Digital Midas MR18',
-          category: 'Audio y Mezcla',
-          qty: 1,
-          notes: 'Case rígido negro + cable de poder AC',
-          photo: makePlaceholderSvg('MR18', '#0284c7', '#1e3a8a')
-        },
-        {
-          id: 'ITM-02',
-          name: 'Teclado Controlador Arturia 49',
-          category: 'Instrumentos y MIDI',
-          qty: 1,
-          notes: 'Funda acolchada gris + cable USB-B largo',
-          photo: makePlaceholderSvg('MIDI 49', '#7c3aed', '#312e81')
-        },
-        {
-          id: 'ITM-03',
-          name: 'Pack Cables XLR Balanceados (x6)',
-          category: 'Cables y Energía',
-          qty: 6,
-          notes: 'Bolsa con velcro amarillo etiquetado',
-          photo: makePlaceholderSvg('XLR x6', '#059669', '#064e3b')
-        },
-        {
-          id: 'ITM-04',
-          name: 'Regleta Supresor de Picos 8 Tomas',
-          category: 'Cables y Energía',
-          qty: 2,
-          notes: 'Extensión de uso rudo 5 metros',
-          photo: makePlaceholderSvg('ENERGIA', '#d97706', '#78350f')
-        },
-        {
-          id: 'ITM-05',
-          name: 'Micrófono Dinámico + Base Jirafa',
-          category: 'Audio y Mezcla',
-          qty: 2,
-          notes: 'Estuche individual con clip',
-          photo: makePlaceholderSvg('MIC', '#db2777', '#831843')
-        },
-        {
-          id: 'ITM-06',
-          name: 'Interfaz Audio USB + Laptop Rig',
-          category: 'Instrumentos y MIDI',
-          qty: 1,
-          notes: 'Mochila principal compartimento acolchado',
-          photo: makePlaceholderSvg('RIG PC', '#2563eb', '#172554')
-        }
-      ];
-
-      const today = new Date().toISOString().split('T')[0];
-      const demoEvents = [
-        {
-          id: 'EVT-101',
-          name: 'Presentación en Vivo · Salón Central',
-          date: today,
-          place: 'Auditorio Principal'
-        },
-        {
-          id: 'EVT-102',
-          name: 'Ensayo General Fin de Semana',
-          date: today,
-          place: 'Estudio B'
-        }
-      ];
-
-      const demoLinks = [
-        { id: 'LNK-1', eventId: 'EVT-101', itemId: 'ITM-01', qty: 1, checkIda: true, checkRegreso: false, notes: 'Case rígido negro + cable de poder AC' },
-        { id: 'LNK-2', eventId: 'EVT-101', itemId: 'ITM-02', qty: 1, checkIda: true, checkRegreso: false, notes: 'Funda acolchada gris + cable USB-B largo' },
-        { id: 'LNK-3', eventId: 'EVT-101', itemId: 'ITM-03', qty: 6, checkIda: true, checkRegreso: true, notes: 'Bolsa con velcro amarillo etiquetado' },
-        { id: 'LNK-4', eventId: 'EVT-101', itemId: 'ITM-04', qty: 2, checkIda: false, checkRegreso: false, notes: 'Extensión de uso rudo 5 metros' },
-        { id: 'LNK-5', eventId: 'EVT-101', itemId: 'ITM-05', qty: 2, checkIda: true, checkRegreso: false, notes: 'Estuche individual con clip' },
-        { id: 'LNK-6', eventId: 'EVT-102', itemId: 'ITM-02', qty: 1, checkIda: false, checkRegreso: false, notes: 'Funda acolchada gris' },
-        { id: 'LNK-7', eventId: 'EVT-102', itemId: 'ITM-06', qty: 1, checkIda: false, checkRegreso: false, notes: 'Mochila principal' }
-      ];
-
-      for (const it of demoItems) await dbPut('items', it);
-      for (const ev of demoEvents) await dbPut('events', ev);
-      for (const lk of demoLinks) await dbPut('eventItems', lk);
-
-      localStorage.setItem('gc_initialized', '1');
-    }
-
     async function loadStateFromDB() {
-      state.items = await dbGetAll('items');
+      const rawItems = await dbGetAll('items');
+      state.items = rawItems.map(it => ({
+        ...it,
+        categories: normalizeCategories(it.categories || it.category),
+        containerId: it.containerId || ''
+      }));
+
+      state.containers = await dbGetAll('containers');
       state.events = await dbGetAll('events');
       state.eventItems = await dbGetAll('eventItems');
       state.syncQueue = await dbGetAll('syncQueue');
@@ -1329,9 +1556,6 @@
       }
     }
 
-    /* ==========================================================================
-       4. COLA DE SINCRONIZACIÓN OFFLINE -> GOOGLE APPS SCRIPT (ANTI-CONCURRENCIA)
-       ========================================================================== */
     let isSyncing = false;
     let pendingResync = false;
     let syncDebounceTimer = null;
@@ -1385,12 +1609,25 @@
 
       if (state.gasUrl) {
         try {
+          const itemsPayload = state.items.map(it => ({
+            ...it,
+            categories: normalizeCategories(it.categories || it.category),
+            category: normalizeCategories(it.categories || it.category).join(', '),
+            containerPath: getContainerPathString(it.containerId)
+          }));
+
+          const containersPayload = state.containers.map(c => ({
+            ...c,
+            fullPath: getContainerPathString(c.id) || c.name
+          }));
+
           const response = await fetch(state.gasUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               batch: state.syncQueue,
-              items: state.items,
+              items: itemsPayload,
+              containers: containersPayload,
               events: state.events,
               eventItems: state.eventItems
             })
@@ -1403,29 +1640,41 @@
             const currentLocalIds = new Set(state.items.map(i => i.id));
             for (const updatedItem of data.items) {
               if (currentLocalIds.has(updatedItem.id)) {
-                await dbPut('items', updatedItem);
+                await dbPut('items', {
+                  ...updatedItem,
+                  categories: normalizeCategories(updatedItem.categories || updatedItem.category),
+                  containerId: updatedItem.containerId || ''
+                });
               }
             }
-            state.items = await dbGetAll('items');
+          }
+
+          if (Array.isArray(data.containers)) {
+            const currentContainerIds = new Set(state.containers.map(c => c.id));
+            for (const updatedContainer of data.containers) {
+              if (currentContainerIds.has(updatedContainer.id)) {
+                await dbPut('containers', updatedContainer);
+              }
+            }
           }
 
           for (const qId of queueSnapshotIds) {
             await dbDelete('syncQueue', qId);
           }
-          state.syncQueue = await dbGetAll('syncQueue');
 
+          await loadStateFromDB();
           renderAll();
-          if (!pendingResync) {
+          if (!pendingResync && !silent) {
             showToast('Sincronizado con Google Sheets y Drive');
           }
         } catch (err) {
-          showToast('Error al sincronizar: ' + err.message);
+          if (!silent) showToast('Error al sincronizar: ' + err.message);
         }
       } else {
-        await new Promise(r => setTimeout(r, 400));
+        await new Promise(r => setTimeout(r, 350));
         await dbClear('syncQueue');
         state.syncQueue = [];
-        showToast('Cola local limpia (pega tu URL /exec en Eventos y Sync)');
+        if (!silent) showToast('Cola local limpia');
       }
 
       isSyncing = false;
@@ -1439,36 +1688,51 @@
       }
     }
 
-    async function pullFromGoogleDrive() {
+    async function pullFromGoogleDrive(silent = false) {
       if (!state.gasUrl) {
-        showToast('Primero guarda la URL de Google Apps Script');
+        if (!silent) showToast('Primero guarda la URL de Google Apps Script');
         return;
       }
       if (!isEffectivelyOnline()) {
-        showToast('Necesitas internet para descargar desde Drive');
+        if (!silent) showToast('Necesitas internet para descargar desde Drive');
         return;
       }
+      if (isSyncing) return;
+
       try {
-        showToast('Descargando datos desde Google Sheets...');
+        if (!silent) showToast('Cargando datos desde Google Drive...');
         const res = await fetch(state.gasUrl);
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Error leyendo Drive');
 
-        localStorage.setItem('gc_initialized', '1');
         await dbClear('items');
+        await dbClear('containers');
         await dbClear('events');
         await dbClear('eventItems');
         await dbClear('syncQueue');
 
-        for (const it of (data.items || [])) await dbPut('items', it);
-        for (const ev of (data.events || [])) await dbPut('events', ev);
-        for (const lk of (data.eventItems || [])) await dbPut('eventItems', lk);
+        for (const it of (data.items || [])) {
+          await dbPut('items', {
+            ...it,
+            categories: normalizeCategories(it.categories || it.category),
+            containerId: it.containerId || ''
+          });
+        }
+        for (const cnt of (data.containers || [])) {
+          await dbPut('containers', cnt);
+        }
+        for (const ev of (data.events || [])) {
+          await dbPut('events', ev);
+        }
+        for (const lk of (data.eventItems || [])) {
+          await dbPut('eventItems', lk);
+        }
 
         await loadStateFromDB();
         renderAll();
-        showToast('Inventario descargado desde Google Drive');
+        if (!silent) showToast('Datos cargados desde Google Drive');
       } catch (err) {
-        showToast('No se pudo descargar: ' + err.message);
+        if (!silent) showToast('No se pudo cargar desde Drive: ' + err.message);
       }
     }
 
@@ -1483,7 +1747,7 @@
       label.textContent = online ? 'En línea' : 'Sin conexión';
       dbText.textContent = pending > 0
         ? `${pending} cambio(s) pendiente(s) por subir`
-        : 'IndexedDB activa · Todo respaldado';
+        : `${state.items.length} equipos · Sincronizado`;
 
       const pill = document.getElementById('queueCounterPill');
       const navBadge = document.getElementById('navQueueBadge');
@@ -1493,15 +1757,16 @@
     }
 
     /* ==========================================================================
-       5. RENDERIZADO DE CHECKLIST, INVENTARIO Y EVENTOS
+       4. RENDERIZADO DE CHECKLIST, INVENTARIO, CONTENEDORES Y EVENTOS
        ========================================================================== */
     function renderAll() {
       renderEventSelector();
+      renderContainerFilterSelects();
       renderChecklist();
       renderInventory();
+      renderContainersList();
       renderEventsTab();
       renderSyncQueue();
-      updateCategorySuggestions();
       updateNetworkUI();
     }
 
@@ -1515,16 +1780,46 @@
       state.events.forEach(ev => {
         const opt = document.createElement('option');
         opt.value = ev.id;
-        opt.textContent = `${ev.name} (${ev.date})`;
+        opt.textContent = ev.date ? `${ev.name} (${ev.date})` : ev.name;
         if (ev.id === state.activeEventId) opt.selected = true;
         select.appendChild(opt);
       });
+    }
+
+    function renderContainerFilterSelects() {
+      const sortedContainers = getSortedContainersWithPaths();
+      const optionsHtml =
+        `<option value="">📦 Todas las ubicaciones / maletas</option>` +
+        `<option value="__NONE__">— Sin ubicación asignada —</option>` +
+        sortedContainers.map(c => `<option value="${c.id}">📦 ${escapeHtml(c.fullPath)}</option>`).join('');
+
+      const chkSel = document.getElementById('checklistContainerFilter');
+      chkSel.innerHTML = optionsHtml;
+      chkSel.value = state.checklistContainerFilter;
+
+      const invSel = document.getElementById('inventoryContainerFilter');
+      invSel.innerHTML = optionsHtml;
+      invSel.value = state.inventoryContainerFilter;
     }
 
     function renderChecklist() {
       const container = document.getElementById('checklistContainer');
       const chipsWrap = document.getElementById('checklistCategoryChips');
       const search = document.getElementById('checklistSearch').value.trim().toLowerCase();
+
+      if (!state.activeEventId || !state.events.length) {
+        document.getElementById('progressLabel').textContent = 'Sin evento seleccionado';
+        document.getElementById('progressPercent').textContent = '0%';
+        document.getElementById('progressFill').style.width = '0%';
+        document.getElementById('missingAlert').classList.remove('visible');
+        chipsWrap.innerHTML = '';
+        container.innerHTML = `<div class="empty-state">
+          <p style="font-weight:700; color:var(--text); margin-bottom:6px;">Aún no hay eventos creados</p>
+          <p style="font-size:0.84rem; margin-bottom:12px;">Toca "+ Evento" arriba para crear tu primera salida o producción.</p>
+          <button class="btn btn-primary btn-sm" onclick="openNewEventModal()">+ Crear primer evento</button>
+        </div>`;
+        return;
+      }
 
       const links = state.eventItems.filter(l => l.eventId === state.activeEventId);
       const enriched = links.map(link => {
@@ -1558,7 +1853,9 @@
       const toggleBtn = document.getElementById('toggleMissingFilterBtn');
       toggleBtn.textContent = state.onlyMissing ? 'Mostrar todos' : `Ver solo faltantes (${missingItems.length})`;
 
-      const categories = ['Todas', ...new Set(enriched.map(x => x.item.category))];
+      const catSet = new Set();
+      enriched.forEach(x => normalizeCategories(x.item.categories).forEach(c => catSet.add(c)));
+      const categories = ['Todas', ...[...catSet].sort((a, b) => a.localeCompare(b))];
       if (!categories.includes(state.checklistCategory)) state.checklistCategory = 'Todas';
 
       chipsWrap.innerHTML = '';
@@ -1573,11 +1870,14 @@
         chipsWrap.appendChild(btn);
       });
 
-      let filtered = enriched.filter(({ link, item }) => {
-        if (state.checklistCategory !== 'Todas' && item.category !== state.checklistCategory) return false;
+      const filtered = enriched.filter(({ link, item }) => {
+        const itemCats = normalizeCategories(item.categories);
+        if (state.checklistCategory !== 'Todas' && !itemCats.includes(state.checklistCategory)) return false;
+        if (!itemMatchesContainerFilter(item, state.checklistContainerFilter)) return false;
         if (!isIda && state.onlyMissing && !(link.checkIda && !link.checkRegreso)) return false;
         if (search) {
-          const hay = `${item.name} ${item.category} ${link.notes || item.notes || ''}`.toLowerCase();
+          const cPath = getContainerPathString(item.containerId);
+          const hay = `${item.name} ${itemCats.join(' ')} ${cPath} ${link.notes || item.notes || ''}`.toLowerCase();
           if (!hay.includes(search)) return false;
         }
         return true;
@@ -1586,27 +1886,34 @@
       if (!filtered.length) {
         container.innerHTML = `<div class="empty-state">
           <p style="font-weight:700; color:var(--text); margin-bottom:6px;">No hay equipos para mostrar aquí</p>
-          <p style="font-size:0.84rem;">Usa "+ Añadir a lista" para agregar equipos desde tu inventario o crea uno nuevo.</p>
+          <p style="font-size:0.84rem;">Usa "+ Añadir a lista" para agregar equipos desde tu inventario o cambia los filtros.</p>
         </div>`;
         return;
       }
 
+      // Agrupar visualmente por contenedor o por categoría activa
       const groups = {};
       filtered.forEach(entry => {
-        const cat = entry.item.category || 'General';
-        if (!groups[cat]) groups[cat] = [];
-        groups[cat].push(entry);
+        let groupTitle = '';
+        if (state.checklistCategory !== 'Todas') {
+          groupTitle = state.checklistCategory;
+        } else {
+          const path = getContainerPathString(entry.item.containerId);
+          groupTitle = path ? `📦 ${path}` : (normalizeCategories(entry.item.categories)[0] || 'General');
+        }
+        if (!groups[groupTitle]) groups[groupTitle] = [];
+        groups[groupTitle].push(entry);
       });
 
       container.innerHTML = '';
-      Object.entries(groups).forEach(([catName, entries]) => {
+      Object.entries(groups).forEach(([groupName, entries]) => {
         const groupEl = document.createElement('div');
         groupEl.className = 'category-group';
         const doneInCat = entries.filter(e => isIda ? e.link.checkIda : e.link.checkRegreso).length;
 
         groupEl.innerHTML = `
           <div class="category-header">
-            <span class="category-title">${escapeHtml(catName)}</span>
+            <span class="category-title">${escapeHtml(groupName)}</span>
             <span class="category-count">${doneInCat} / ${entries.length}</span>
           </div>
           <div class="cards-grid"></div>
@@ -1616,6 +1923,8 @@
         entries.forEach(({ link, item }) => {
           const isChecked = isIda ? link.checkIda : link.checkRegreso;
           const isMissingReturn = !isIda && link.checkIda && !link.checkRegreso;
+          const itemCats = normalizeCategories(item.categories);
+          const containerPath = getContainerPathString(item.containerId);
 
           const card = document.createElement('div');
           card.className = 'item-card'
@@ -1633,9 +1942,18 @@
             }
           }
 
+          const catsHtml = itemCats
+            .filter(c => c !== 'General' || itemCats.length === 1)
+            .map(c => `<span class="pill-cat">${escapeHtml(c)}</span>`)
+            .join('');
+
+          const containerBadgeHtml = containerPath
+            ? `<div class="pill-container" title="Ver foto y ruta del contenedor"><span>📦 ${escapeHtml(containerPath)}</span></div>`
+            : '';
+
           card.innerHTML = `
             <div class="thumb-btn" title="Tocar para ampliar foto">
-              <img src="${item.photo}" alt="${escapeHtml(item.name)}" />
+              <img src="${item.photo}" alt="${escapeHtml(item.name)}" referrerpolicy="no-referrer" />
               <span class="thumb-zoom-hint">🔍</span>
             </div>
             <div class="item-info">
@@ -1643,8 +1961,10 @@
               <div class="item-meta">
                 <span class="pill-qty">x${link.qty}</span>
                 ${statusTag}
+                ${catsHtml}
               </div>
-              <div class="item-note">${escapeHtml(link.notes || item.notes || 'Sin observaciones')}</div>
+              ${containerBadgeHtml}
+              ${(link.notes || item.notes) ? `<div class="item-note">${escapeHtml(link.notes || item.notes)}</div>` : ''}
             </div>
             <button class="check-action ${isChecked ? (isIda ? 'active-ida' : 'active-regreso') : ''}" title="Marcar check">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1652,6 +1972,13 @@
           `;
 
           card.querySelector('.thumb-btn').onclick = () => openPhotoLightbox(item, link);
+          const cBadge = card.querySelector('.pill-container');
+          if (cBadge && item.containerId) {
+            cBadge.onclick = (e) => {
+              e.stopPropagation();
+              openContainerLightbox(item.containerId);
+            };
+          }
           card.querySelector('.check-action').onclick = () => toggleChecklistCheck(link.id);
           grid.appendChild(card);
         });
@@ -1661,11 +1988,16 @@
     }
 
     function renderInventory() {
+      document.getElementById('invItemsCountBadge').textContent = state.items.length;
+      document.getElementById('invContainersCountBadge').textContent = state.containers.length;
+
       const container = document.getElementById('inventoryContainer');
       const chipsWrap = document.getElementById('inventoryCategoryChips');
       const search = document.getElementById('inventorySearch').value.trim().toLowerCase();
 
-      const categories = ['Todas', ...new Set(state.items.map(i => i.category))];
+      const catSet = new Set();
+      state.items.forEach(i => normalizeCategories(i.categories).forEach(c => catSet.add(c)));
+      const categories = ['Todas', ...[...catSet].sort((a, b) => a.localeCompare(b))];
       if (!categories.includes(state.inventoryCategory)) state.inventoryCategory = 'Todas';
 
       chipsWrap.innerHTML = '';
@@ -1681,35 +2013,51 @@
       });
 
       const filtered = state.items.filter(item => {
-        if (state.inventoryCategory !== 'Todas' && item.category !== state.inventoryCategory) return false;
-        if (search && !`${item.name} ${item.category} ${item.notes || ''}`.toLowerCase().includes(search)) return false;
+        const itemCats = normalizeCategories(item.categories);
+        if (state.inventoryCategory !== 'Todas' && !itemCats.includes(state.inventoryCategory)) return false;
+        if (!itemMatchesContainerFilter(item, state.inventoryContainerFilter)) return false;
+        if (search) {
+          const cPath = getContainerPathString(item.containerId);
+          if (!`${item.name} ${itemCats.join(' ')} ${cPath} ${item.notes || ''}`.toLowerCase().includes(search)) {
+            return false;
+          }
+        }
         return true;
       });
 
       container.innerHTML = '';
       if (!filtered.length) {
         container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
-          <p style="font-weight:700; color:var(--text); margin-bottom:6px;">Tu catálogo está vacío</p>
-          <p style="font-size:0.84rem;">Toca "+ Nuevo equipo" arriba para tomarle foto a tus cosas y registrarlas por categoría.</p>
+          <p style="font-weight:700; color:var(--text); margin-bottom:6px;">No hay equipos registrados aún</p>
+          <p style="font-size:0.84rem; margin-bottom:12px;">Toca "+ Nuevo equipo" para agregar artículos con sus categorías, foto y maleta o caja.</p>
+          <button class="btn btn-primary btn-sm" onclick="openNewItemModal()">+ Agregar primer equipo</button>
         </div>`;
         return;
       }
 
       filtered.forEach(item => {
+        const itemCats = normalizeCategories(item.categories);
+        const containerPath = getContainerPathString(item.containerId);
+        const catsHtml = itemCats
+          .filter(c => c !== 'General' || itemCats.length === 1)
+          .map(c => `<span class="pill-cat">${escapeHtml(c)}</span>`)
+          .join('');
+
         const card = document.createElement('div');
         card.className = 'item-card';
         card.innerHTML = `
           <div class="thumb-btn">
-            <img src="${item.photo}" alt="${escapeHtml(item.name)}" />
+            <img src="${item.photo}" alt="${escapeHtml(item.name)}" referrerpolicy="no-referrer" />
             <span class="thumb-zoom-hint">🔍</span>
           </div>
           <div class="item-info">
             <div class="item-name">${escapeHtml(item.name)}</div>
             <div class="item-meta">
               <span class="pill-qty">Stock: ${item.qty}</span>
-              <span>${escapeHtml(item.category)}</span>
+              ${catsHtml}
             </div>
-            <div class="item-note">${escapeHtml(item.notes || 'Sin notas')}</div>
+            ${containerPath ? `<div class="pill-container" title="Ver foto del contenedor"><span>📦 ${escapeHtml(containerPath)}</span></div>` : ''}
+            ${item.notes ? `<div class="item-note">${escapeHtml(item.notes)}</div>` : ''}
           </div>
           <div class="card-actions-col">
             <button class="btn-icon btn-edit" title="Editar">✎</button>
@@ -1717,8 +2065,67 @@
           </div>
         `;
         card.querySelector('.thumb-btn').onclick = () => openPhotoLightbox(item);
+        const cBadge = card.querySelector('.pill-container');
+        if (cBadge && item.containerId) {
+          cBadge.onclick = (e) => {
+            e.stopPropagation();
+            openContainerLightbox(item.containerId);
+          };
+        }
         card.querySelector('.btn-edit').onclick = () => openEditItemModal(item);
         card.querySelector('.btn-del').onclick = () => deleteInventoryItem(item.id);
+        container.appendChild(card);
+      });
+    }
+
+    function renderContainersList() {
+      const container = document.getElementById('containersListContainer');
+      const q = document.getElementById('containerSearch').value.trim().toLowerCase();
+
+      const sorted = getSortedContainersWithPaths().filter(c =>
+        !q || `${c.name} ${c.fullPath} ${c.notes || ''}`.toLowerCase().includes(q)
+      );
+
+      container.innerHTML = '';
+      if (!sorted.length) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <p style="font-weight:700; color:var(--text); margin-bottom:6px;">Sin contenedores o maletas registrados</p>
+          <p style="font-size:0.84rem; margin-bottom:12px;">Crea panas, maletas, bolsos o cajas anidadas con foto para organizar exactamente dónde va cada equipo.</p>
+          <button class="btn btn-primary btn-sm" onclick="openNewContainerModal()">+ Crear contenedor</button>
+        </div>`;
+        return;
+      }
+
+      sorted.forEach(cnt => {
+        const directCount = state.items.filter(i => i.containerId === cnt.id).length;
+        const descendantIds = getDescendantContainerIds(cnt.id);
+        const totalInside = state.items.filter(i => descendantIds.has(i.containerId)).length;
+        const subGroupsCount = state.containers.filter(c => c.parentId === cnt.id).length;
+
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="thumb-btn">
+            <img src="${cnt.photo}" alt="${escapeHtml(cnt.name)}" referrerpolicy="no-referrer" />
+            <span class="thumb-zoom-hint">🔍</span>
+          </div>
+          <div class="item-info">
+            <div class="item-name">📦 ${escapeHtml(cnt.name)}</div>
+            <div class="item-meta">
+              <span class="pill-qty">${totalInside} equipo(s)</span>
+              ${subGroupsCount > 0 ? `<span class="pill-cat">${subGroupsCount} subgrupo(s)</span>` : ''}
+            </div>
+            ${cnt.parentId ? `<div class="item-note" style="color:#ddd6fe;">Dentro de: ${escapeHtml(getContainerPathString(cnt.parentId))}</div>` : ''}
+            ${cnt.notes ? `<div class="item-note">${escapeHtml(cnt.notes)}</div>` : ''}
+          </div>
+          <div class="card-actions-col">
+            <button class="btn-icon btn-edit-cnt" title="Editar contenedor">✎</button>
+            <button class="btn-icon btn-del-cnt" style="color:#f87171;" title="Eliminar contenedor">🗑</button>
+          </div>
+        `;
+        card.querySelector('.thumb-btn').onclick = () => openContainerLightbox(cnt.id);
+        card.querySelector('.btn-edit-cnt').onclick = () => openEditContainerModal(cnt);
+        card.querySelector('.btn-del-cnt').onclick = () => deleteContainer(cnt.id);
         container.appendChild(card);
       });
     }
@@ -1726,6 +2133,11 @@
     function renderEventsTab() {
       const container = document.getElementById('eventsListContainer');
       container.innerHTML = '';
+
+      if (!state.events.length) {
+        container.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted); padding:8px 0;">No hay eventos creados todavía. Pulsa "+ Crear Evento".</div>`;
+        return;
+      }
 
       state.events.forEach(ev => {
         const links = state.eventItems.filter(l => l.eventId === ev.id);
@@ -1744,7 +2156,7 @@
               ${escapeHtml(ev.name)} ${isCurrent ? '<span style="color:var(--primary); font-size:0.75rem;">(Activo)</span>' : ''}
             </div>
             <div style="color:var(--text-muted); font-size:0.76rem; margin-top:2px;">
-              📅 ${ev.date} · 📍 ${escapeHtml(ev.place || 'Sin ubicación')} · Equipos: ${links.length} (Ida: ${ida} | Regreso: ${reg}${missing ? ` | <strong style="color:#f87171;">Faltan: ${missing}</strong>` : ''})
+              ${ev.date ? `📅 ${ev.date} · ` : ''}${ev.place ? `📍 ${escapeHtml(ev.place)} · ` : ''}Equipos: ${links.length} (Ida: ${ida} | Regreso: ${reg}${missing ? ` | <strong style="color:#f87171;">Faltan: ${missing}</strong>` : ''})
             </div>
           </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
@@ -1781,61 +2193,117 @@
       });
     }
 
-    function updateCategorySuggestions() {
-      const dl = document.getElementById('categorySuggestions');
-      const cats = [...new Set(state.items.map(i => i.category))];
-      dl.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">`).join('');
-    }
-
     /* ==========================================================================
-       6. ACCIONES E INTERACCIONES DE USUARIO
+       5. FORMULARIOS DE EQUIPOS (MULTI-CATEGORÍA + CONTENEDOR) Y CONTENEDORES
        ========================================================================== */
-    async function toggleChecklistCheck(linkId) {
-      const link = state.eventItems.find(l => l.id === linkId);
-      if (!link) return;
-      const item = state.items.find(i => i.id === link.itemId);
+    function renderFormCategoryChips() {
+      const box = document.getElementById('itemCategoriesChipsBox');
+      const allCats = getAllKnownCategories();
 
-      if (state.mode === 'ida') {
-        link.checkIda = !link.checkIda;
-      } else {
-        link.checkRegreso = !link.checkRegreso;
+      if (!allCats.length) {
+        box.innerHTML = `<span style="font-size:0.76rem; color:var(--text-muted);">Escribe abajo una categoría (ej. Transmisión en vivo, Podcast) y pulsa "+ Añadir", o déjalo vacío.</span>`;
+        return;
       }
 
-      await dbPut('eventItems', link);
-      await loadStateFromDB();
-      renderChecklist();
-      renderEventsTab();
-
-      await enqueueSync(state.mode === 'ida' ? 'CHECK_IDA' : 'CHECK_REGRESO', {
-        linkId: link.id,
-        eventId: link.eventId,
-        itemId: link.itemId,
-        checkIda: link.checkIda,
-        checkRegreso: link.checkRegreso,
-        summary: `${item ? item.name : link.itemId} (${state.mode.toUpperCase()})`
+      box.innerHTML = '';
+      allCats.forEach(cat => {
+        const isSelected = state.selectedFormCategories.includes(cat);
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'cat-select-chip' + (isSelected ? ' selected' : '');
+        chip.innerHTML = `${isSelected ? '✓' : '+'} ${escapeHtml(cat)}`;
+        chip.onclick = () => {
+          if (isSelected) {
+            state.selectedFormCategories = state.selectedFormCategories.filter(c => c !== cat);
+          } else {
+            state.selectedFormCategories.push(cat);
+          }
+          renderFormCategoryChips();
+        };
+        box.appendChild(chip);
       });
+    }
+
+    function addCategoryTagFromInput() {
+      const input = document.getElementById('newCategoryTagInput');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!state.selectedFormCategories.some(c => c.toLowerCase() === val.toLowerCase())) {
+        state.selectedFormCategories.push(val);
+      }
+      input.value = '';
+      renderFormCategoryChips();
+    }
+
+    document.getElementById('addCategoryTagBtn').addEventListener('click', addCategoryTagFromInput);
+    document.getElementById('newCategoryTagInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addCategoryTagFromInput();
+      }
+    });
+
+    function populateItemContainerSelect(selectedId = '') {
+      const sel = document.getElementById('itemContainerSelect');
+      const sorted = getSortedContainersWithPaths();
+      sel.innerHTML =
+        `<option value="">-- Sin ubicación asignada --</option>` +
+        sorted.map(c => `<option value="${c.id}">📦 ${escapeHtml(c.fullPath)}</option>`).join('');
+      sel.value = selectedId || '';
+    }
+
+    function populateContainerParentSelect(excludeSet = new Set(), selectedParentId = '') {
+      const sel = document.getElementById('containerParentSelect');
+      const sorted = getSortedContainersWithPaths(excludeSet);
+      sel.innerHTML =
+        `<option value="">-- Ninguno (Contenedor principal) --</option>` +
+        sorted.map(c => `<option value="${c.id}">📦 ${escapeHtml(c.fullPath)}</option>`).join('');
+      sel.value = selectedParentId || '';
     }
 
     document.getElementById('itemPhotoInput').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const result = await compressImageFile(file, 900, 0.78);
+      const result = await compressImageFile(file, 600, 60);
       state.tempPhotoDataUrl = result.dataUrl;
       const preview = document.getElementById('itemPhotoPreview');
       preview.src = result.dataUrl;
       preview.style.display = 'block';
       const info = document.getElementById('compressionInfo');
-      info.textContent = `✓ Foto optimizada: ${result.kb} KB (${result.width}×${result.height}px)`;
+      info.textContent = `✓ Foto ligera: ${result.kb} KB (${result.width}×${result.height}px)`;
+      info.style.display = 'inline-block';
+    });
+
+    document.getElementById('containerPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const result = await compressImageFile(file, 600, 60);
+      state.tempContainerPhotoDataUrl = result.dataUrl;
+      const preview = document.getElementById('containerPhotoPreview');
+      preview.src = result.dataUrl;
+      preview.style.display = 'block';
+      const info = document.getElementById('containerCompressionInfo');
+      info.textContent = `✓ Foto ligera: ${result.kb} KB (${result.width}×${result.height}px)`;
       info.style.display = 'inline-block';
     });
 
     document.getElementById('itemForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      localStorage.setItem('gc_initialized', '1');
+      addCategoryTagFromInput(); // Por si escribió una categoría y tocó Guardar directo
+
       const editId = document.getElementById('editItemId').value;
       const name = document.getElementById('itemNameInput').value.trim();
-      const category = document.getElementById('itemCategoryInput').value.trim() || 'General';
-      const qty = Math.max(1, parseInt(document.getElementById('itemQtyInput').value, 10) || 1);
+      if (!name) {
+        showToast('El nombre del artículo es obligatorio');
+        return;
+      }
+
+      const categories = state.selectedFormCategories.length > 0
+        ? [...state.selectedFormCategories]
+        : ['General'];
+      const containerId = document.getElementById('itemContainerSelect').value || '';
+      const rawQty = parseInt(document.getElementById('itemQtyInput').value, 10);
+      const qty = (!isNaN(rawQty) && rawQty >= 1) ? rawQty : 1;
       const notes = document.getElementById('itemNotesInput').value.trim();
       const addToEvent = document.getElementById('autoAddEventCheck').checked;
 
@@ -1843,7 +2311,9 @@
         const existing = state.items.find(i => i.id === editId);
         if (existing) {
           existing.name = name;
-          existing.category = category;
+          existing.categories = categories;
+          existing.category = categories.join(', ');
+          existing.containerId = containerId;
           existing.qty = qty;
           existing.notes = notes;
           if (state.tempPhotoDataUrl) existing.photo = state.tempPhotoDataUrl;
@@ -1860,7 +2330,9 @@
         const newItem = {
           id: 'ITM-' + Date.now().toString().slice(-6),
           name,
-          category,
+          categories,
+          category: categories.join(', '),
+          containerId,
           qty,
           notes,
           photo: state.tempPhotoDataUrl || makePlaceholderSvg(name, '#0ea5e9', '#1e293b')
@@ -1894,10 +2366,14 @@
       document.getElementById('itemModalTitle').textContent = 'Nuevo Equipo en Catálogo';
       document.getElementById('editItemId').value = '';
       document.getElementById('itemForm').reset();
+      document.getElementById('itemQtyInput').value = '1';
       state.tempPhotoDataUrl = '';
+      state.selectedFormCategories = [];
+      renderFormCategoryChips();
+      populateItemContainerSelect('');
       document.getElementById('itemPhotoPreview').style.display = 'none';
       document.getElementById('compressionInfo').style.display = 'none';
-      document.getElementById('autoAddEventWrap').style.display = 'block';
+      document.getElementById('autoAddEventWrap').style.display = state.activeEventId ? 'block' : 'none';
       openModal('itemModal');
     }
 
@@ -1905,10 +2381,13 @@
       document.getElementById('itemModalTitle').textContent = 'Editar Equipo';
       document.getElementById('editItemId').value = item.id;
       document.getElementById('itemNameInput').value = item.name;
-      document.getElementById('itemCategoryInput').value = item.category;
-      document.getElementById('itemQtyInput').value = item.qty;
+      document.getElementById('itemQtyInput').value = item.qty || 1;
       document.getElementById('itemNotesInput').value = item.notes || '';
       state.tempPhotoDataUrl = '';
+      state.selectedFormCategories = normalizeCategories(item.categories).filter(c => c !== 'General');
+      renderFormCategoryChips();
+      populateItemContainerSelect(item.containerId || '');
+
       const preview = document.getElementById('itemPhotoPreview');
       preview.src = item.photo;
       preview.style.display = 'block';
@@ -1918,7 +2397,6 @@
     }
 
     async function deleteInventoryItem(itemId) {
-      localStorage.setItem('gc_initialized', '1');
       await dbDelete('items', itemId);
       const relatedLinks = state.eventItems.filter(l => l.itemId === itemId);
       for (const lk of relatedLinks) await dbDelete('eventItems', lk.id);
@@ -1928,6 +2406,143 @@
       showToast('Equipo eliminado');
 
       await enqueueSync('DELETE_ITEM', { itemId, summary: `Eliminado ${itemId}` });
+    }
+
+    /* ==========================================================================
+       6. GESTIÓN DE CONTENEDORES ANIDADOS (MALETAS, PANAS, BOLSOS, CAJAS)
+       ========================================================================== */
+    function openNewContainerModal(fromItemModal = false) {
+      state.creatingContainerFromItemModal = fromItemModal;
+      document.getElementById('containerModalTitle').textContent = 'Nuevo Contenedor / Subgrupo';
+      document.getElementById('editContainerId').value = '';
+      document.getElementById('containerForm').reset();
+      state.tempContainerPhotoDataUrl = '';
+      const preselectParent = fromItemModal ? document.getElementById('itemContainerSelect').value : '';
+      populateContainerParentSelect(new Set(), preselectParent);
+      document.getElementById('containerPhotoPreview').style.display = 'none';
+      document.getElementById('containerCompressionInfo').style.display = 'none';
+      openModal('containerModal');
+    }
+
+    function openEditContainerModal(cnt) {
+      state.creatingContainerFromItemModal = false;
+      document.getElementById('containerModalTitle').textContent = 'Editar Contenedor';
+      document.getElementById('editContainerId').value = cnt.id;
+      document.getElementById('containerNameInput').value = cnt.name;
+      document.getElementById('containerNotesInput').value = cnt.notes || '';
+      state.tempContainerPhotoDataUrl = '';
+
+      const excludeIds = getDescendantContainerIds(cnt.id);
+      populateContainerParentSelect(excludeIds, cnt.parentId || '');
+
+      const preview = document.getElementById('containerPhotoPreview');
+      preview.src = cnt.photo;
+      preview.style.display = 'block';
+      document.getElementById('containerCompressionInfo').style.display = 'none';
+      openModal('containerModal');
+    }
+
+    document.getElementById('containerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editContainerId').value;
+      const name = document.getElementById('containerNameInput').value.trim();
+      if (!name) {
+        showToast('El nombre del contenedor es obligatorio');
+        return;
+      }
+
+      const parentId = document.getElementById('containerParentSelect').value || '';
+      const notes = document.getElementById('containerNotesInput').value.trim();
+
+      if (editId) {
+        const existing = state.containers.find(c => c.id === editId);
+        if (existing) {
+          existing.name = name;
+          existing.parentId = parentId;
+          existing.notes = notes;
+          if (state.tempContainerPhotoDataUrl) existing.photo = state.tempContainerPhotoDataUrl;
+          await dbPut('containers', existing);
+
+          closeModal('containerModal');
+          await loadStateFromDB();
+          renderAll();
+          showToast('Contenedor actualizado');
+          await enqueueSync('UPDATE_CONTAINER', { container: existing, summary: `Contenedor: ${name}` });
+        }
+      } else {
+        const newContainer = {
+          id: 'CNT-' + Date.now().toString().slice(-6),
+          name,
+          parentId,
+          notes,
+          photo: state.tempContainerPhotoDataUrl || makePlaceholderSvg(name, '#7c3aed', '#312e81')
+        };
+        await dbPut('containers', newContainer);
+
+        closeModal('containerModal');
+        await loadStateFromDB();
+        renderAll();
+
+        if (state.creatingContainerFromItemModal) {
+          populateItemContainerSelect(newContainer.id);
+          state.creatingContainerFromItemModal = false;
+        }
+
+        showToast('Contenedor creado');
+        await enqueueSync('CREATE_CONTAINER', { container: newContainer, summary: `Contenedor: ${name}` });
+      }
+    });
+
+    async function deleteContainer(containerId) {
+      const target = state.containers.find(c => c.id === containerId);
+      const fallbackParent = target ? (target.parentId || '') : '';
+
+      // Reubicar subcontenedores hijos al contenedor padre superior para no perderlos
+      for (const child of state.containers.filter(c => c.parentId === containerId)) {
+        child.parentId = fallbackParent;
+        await dbPut('containers', child);
+      }
+
+      // Liberar equipos que estaban dentro de este contenedor
+      for (const it of state.items.filter(i => i.containerId === containerId)) {
+        it.containerId = '';
+        await dbPut('items', it);
+      }
+
+      await dbDelete('containers', containerId);
+      await loadStateFromDB();
+      renderAll();
+      showToast('Contenedor eliminado');
+      await enqueueSync('DELETE_CONTAINER', { containerId, summary: `Contenedor eliminado ${containerId}` });
+    }
+
+    /* ==========================================================================
+       7. CHECKLIST, ASIGNACIÓN, EVENTOS Y LIGHTBOX
+       ========================================================================== */
+    async function toggleChecklistCheck(linkId) {
+      const link = state.eventItems.find(l => l.id === linkId);
+      if (!link) return;
+      const item = state.items.find(i => i.id === link.itemId);
+
+      if (state.mode === 'ida') {
+        link.checkIda = !link.checkIda;
+      } else {
+        link.checkRegreso = !link.checkRegreso;
+      }
+
+      await dbPut('eventItems', link);
+      await loadStateFromDB();
+      renderChecklist();
+      renderEventsTab();
+
+      await enqueueSync(state.mode === 'ida' ? 'CHECK_IDA' : 'CHECK_REGRESO', {
+        linkId: link.id,
+        eventId: link.eventId,
+        itemId: link.itemId,
+        checkIda: link.checkIda,
+        checkRegreso: link.checkRegreso,
+        summary: `${item ? item.name : link.itemId} (${state.mode.toUpperCase()})`
+      });
     }
 
     function openAssignModal() {
@@ -1946,26 +2561,34 @@
         state.eventItems.filter(l => l.eventId === state.activeEventId).map(l => l.itemId)
       );
 
-      const candidates = state.items.filter(it =>
-        !q || `${it.name} ${it.category}`.toLowerCase().includes(q)
-      );
+      const candidates = state.items.filter(it => {
+        if (!q) return true;
+        const cats = normalizeCategories(it.categories).join(' ');
+        const path = getContainerPathString(it.containerId);
+        return `${it.name} ${cats} ${path}`.toLowerCase().includes(q);
+      });
 
       container.innerHTML = '';
       if (!candidates.length) {
-        container.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:0.84rem;">No hay equipos en tu catálogo. Toca "+ Nuevo" para crear uno.</div>`;
+        container.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:0.84rem;">No hay equipos disponibles. Toca "+ Nuevo" para crear uno.</div>`;
         return;
       }
 
       candidates.forEach(item => {
         const added = alreadyIds.has(item.id);
+        const cats = normalizeCategories(item.categories).join(', ');
+        const path = getContainerPathString(item.containerId);
+
         const row = document.createElement('div');
         row.className = 'queue-item';
         row.innerHTML = `
           <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-            <img src="${item.photo}" style="width:42px; height:42px; border-radius:8px; object-fit:cover; flex-shrink:0;" />
+            <img src="${item.photo}" referrerpolicy="no-referrer" style="width:42px; height:42px; border-radius:8px; object-fit:cover; flex-shrink:0;" />
             <div style="min-width:0;">
               <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.name)}</div>
-              <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(item.category)} · Stock: ${item.qty}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHtml(cats)} · Stock: ${item.qty}${path ? ` · 📦 ${escapeHtml(path)}` : ''}
+              </div>
             </div>
           </div>
           <button class="btn ${added ? 'btn-secondary' : 'btn-primary'} btn-sm">
@@ -2017,9 +2640,12 @@
 
     document.getElementById('eventForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      localStorage.setItem('gc_initialized', '1');
       const name = document.getElementById('eventNameInput').value.trim();
-      const date = document.getElementById('eventDateInput').value;
+      if (!name) {
+        showToast('El nombre del evento es obligatorio');
+        return;
+      }
+      const date = document.getElementById('eventDateInput').value || new Date().toISOString().split('T')[0];
       const place = document.getElementById('eventPlaceInput').value.trim();
       const copyFromId = document.getElementById('copyFromEventSelect').value;
 
@@ -2058,10 +2684,6 @@
     });
 
     async function deleteEvent(eventId) {
-      if (state.events.length <= 1) {
-        showToast('Debe existir al menos un evento activo');
-        return;
-      }
       await dbDelete('events', eventId);
       const links = state.eventItems.filter(l => l.eventId === eventId);
       for (const lk of links) await dbDelete('eventItems', lk.id);
@@ -2076,14 +2698,55 @@
     function openPhotoLightbox(item, link = null) {
       document.getElementById('photoModalTitle').textContent = item.name;
       document.getElementById('photoModalImg').src = item.photo;
+      const cats = normalizeCategories(item.categories).join(', ');
       const extra = link ? ` · Cantidad en evento: x${link.qty}` : ` · Stock: ${item.qty}`;
+      const cPath = getContainerPathString(item.containerId);
+
       document.getElementById('photoModalDesc').textContent =
-        `${item.category}${extra} — ${ (link && link.notes) || item.notes || 'Sin notas adicionales' }`;
+        `Categorías: ${cats}${extra}${cPath ? ` · Ubicación: ${cPath}` : ''} — ${(link && link.notes) || item.notes || 'Sin notas adicionales'}`;
+
+      const extraWrap = document.getElementById('photoModalExtraAction');
+      extraWrap.innerHTML = '';
+      if (item.containerId) {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-accent btn-sm';
+        btn.style.width = '100%';
+        btn.textContent = `📦 Ver foto de ubicación: ${cPath}`;
+        btn.onclick = () => openContainerLightbox(item.containerId);
+        extraWrap.appendChild(btn);
+      }
+
+      openModal('photoModal');
+    }
+
+    function openContainerLightbox(containerId) {
+      const cnt = state.containers.find(c => c.id === containerId);
+      if (!cnt) return;
+      const fullPath = getContainerPathString(cnt.id);
+      const descendantIds = getDescendantContainerIds(cnt.id);
+      const insideCount = state.items.filter(i => descendantIds.has(i.containerId)).length;
+
+      document.getElementById('photoModalTitle').textContent = `📦 ${cnt.name}`;
+      document.getElementById('photoModalImg').src = cnt.photo;
+      document.getElementById('photoModalDesc').textContent =
+        `Ruta completa: ${fullPath} · Contiene ${insideCount} equipo(s)${cnt.notes ? ` — ${cnt.notes}` : ''}`;
+
+      const extraWrap = document.getElementById('photoModalExtraAction');
+      extraWrap.innerHTML = '';
+      if (cnt.parentId) {
+        const parentBtn = document.createElement('button');
+        parentBtn.className = 'btn btn-secondary btn-sm';
+        parentBtn.style.width = '100%';
+        parentBtn.textContent = `⬆️ Ver contenedor superior: ${getContainerPathString(cnt.parentId)}`;
+        parentBtn.onclick = () => openContainerLightbox(cnt.parentId);
+        extraWrap.appendChild(parentBtn);
+      }
+
       openModal('photoModal');
     }
 
     /* ==========================================================================
-       7. UTILIDADES DE INTERFAZ Y EVENTOS GLOBALES
+       8. UTILIDADES Y EVENTOS DE INTERFAZ
        ========================================================================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -2118,11 +2781,39 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
+    // Sub-pestañas de Inventario (Equipos vs Maletas/Contenedores)
+    document.getElementById('btnInvSubItems').addEventListener('click', () => {
+      state.invSubTab = 'items';
+      document.getElementById('btnInvSubItems').classList.add('active', 'primary');
+      document.getElementById('btnInvSubContainers').classList.remove('active', 'primary');
+      document.getElementById('invItemsView').style.display = 'block';
+      document.getElementById('invContainersView').style.display = 'none';
+    });
+
+    document.getElementById('btnInvSubContainers').addEventListener('click', () => {
+      state.invSubTab = 'containers';
+      document.getElementById('btnInvSubContainers').classList.add('active', 'primary');
+      document.getElementById('btnInvSubItems').classList.remove('active', 'primary');
+      document.getElementById('invContainersView').style.display = 'block';
+      document.getElementById('invItemsView').style.display = 'none';
+      renderContainersList();
+    });
+
     document.getElementById('activeEventSelect').addEventListener('change', (e) => {
       state.activeEventId = e.target.value;
       localStorage.setItem('gc_active_event', state.activeEventId);
       state.onlyMissing = false;
       renderAll();
+    });
+
+    document.getElementById('checklistContainerFilter').addEventListener('change', (e) => {
+      state.checklistContainerFilter = e.target.value;
+      renderChecklist();
+    });
+
+    document.getElementById('inventoryContainerFilter').addEventListener('change', (e) => {
+      state.inventoryContainerFilter = e.target.value;
+      renderInventory();
     });
 
     document.getElementById('btnModeIda').addEventListener('click', () => {
@@ -2147,9 +2838,12 @@
 
     document.getElementById('checklistSearch').addEventListener('input', renderChecklist);
     document.getElementById('inventorySearch').addEventListener('input', renderInventory);
+    document.getElementById('containerSearch').addEventListener('input', renderContainersList);
     document.getElementById('assignSearchInput').addEventListener('input', renderAssignList);
 
     document.getElementById('openNewItemModalBtn').addEventListener('click', openNewItemModal);
+    document.getElementById('openNewContainerModalBtn').addEventListener('click', () => openNewContainerModal(false));
+    document.getElementById('quickCreateContainerBtn').addEventListener('click', () => openNewContainerModal(true));
     document.getElementById('openAssignModalBtn').addEventListener('click', openAssignModal);
     document.getElementById('createFromAssignBtn').addEventListener('click', () => {
       closeModal('assignModal');
@@ -2170,7 +2864,7 @@
     });
 
     document.getElementById('syncNowBtn').addEventListener('click', () => processSyncQueue(false));
-    document.getElementById('pullDriveBtn').addEventListener('click', pullFromGoogleDrive);
+    document.getElementById('pullDriveBtn').addEventListener('click', () => pullFromGoogleDrive(false));
 
     window.addEventListener('online', () => {
       updateNetworkUI();
@@ -2183,12 +2877,14 @@
       state.gasUrl = document.getElementById('gasUrlInput').value.trim();
       localStorage.setItem('gc_gas_url', state.gasUrl);
       showToast('URL de Google Apps Script guardada');
+      pullFromGoogleDrive(false);
     });
 
     document.getElementById('exportBackupBtn').addEventListener('click', () => {
       const backup = {
         exportedAt: new Date().toISOString(),
         items: state.items,
+        containers: state.containers,
         events: state.events,
         eventItems: state.eventItems
       };
@@ -2199,35 +2895,43 @@
       a.click();
     });
 
-    document.getElementById('clearAllBtn').addEventListener('click', async () => {
-      localStorage.setItem('gc_initialized', '1');
-      await dbClear('items');
-      await dbClear('eventItems');
-      await dbClear('syncQueue');
-      await loadStateFromDB();
-      renderAll();
-      showToast('Catálogo vaciado. Ya puedes crear tus equipos');
-      await enqueueSync('CLEAR_ALL', { summary: 'Catálogo vaciado' });
-    });
+    let clearConfirmTimer = null;
+    document.getElementById('clearAllBtn').addEventListener('click', async function () {
+      if (this.dataset.confirm !== '1') {
+        this.dataset.confirm = '1';
+        this.textContent = '¿Seguro? Toca otra vez para vaciar';
+        clearTimeout(clearConfirmTimer);
+        clearConfirmTimer = setTimeout(() => {
+          this.dataset.confirm = '';
+          this.textContent = 'Vaciar catálogo completo';
+        }, 4000);
+        return;
+      }
 
-    document.getElementById('resetDemoBtn').addEventListener('click', async () => {
-      localStorage.removeItem('gc_initialized');
+      this.dataset.confirm = '';
+      this.textContent = 'Vaciar catálogo completo';
       await dbClear('items');
-      await dbClear('events');
+      await dbClear('containers');
       await dbClear('eventItems');
       await dbClear('syncQueue');
-      await seedDemoDataIfEmpty();
       await loadStateFromDB();
       renderAll();
-      showToast('Datos de ejemplo restaurados');
-      await enqueueSync('RESET_DEMO', { summary: 'Datos de ejemplo restaurados' });
+      showToast('Catálogo y contenedores vaciados');
+      await enqueueSync('CLEAR_ALL', { summary: 'Catálogo vaciado' });
     });
 
     (async function init() {
       await openDatabase();
-      await seedDemoDataIfEmpty();
       await loadStateFromDB();
       renderAll();
+
+      // Sincronización automática con Google Drive al abrir (para compartir entre usuarios)
+      if (isEffectivelyOnline() && state.gasUrl) {
+        if (state.syncQueue.length > 0) {
+          await processSyncQueue(true);
+        }
+        await pullFromGoogleDrive(true);
+      }
     })();
   </script>
 

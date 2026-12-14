@@ -1,7 +1,7 @@
 {
   "name": "GearCheck Pro · Control de Equipos",
   "short_name": "GearCheck",
-  "description": "Checklist visual con fotos y modo sin conexión para control de inventario y eventos.",
+  "description": "Checklist visual con fotos y contenedores anidados para control de inventario y eventos.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

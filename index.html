@@ -794,6 +794,15 @@
       font-size: 1.02rem;
     }
 
+    .modal-footer-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
     .form-group {
       margin-bottom: 12px;
     }
@@ -850,7 +859,7 @@
     /* LIGHTBOX */
     .lightbox-img {
       width: 100%;
-      max-height: 58vh;
+      max-height: 55vh;
       object-fit: contain;
       border-radius: 12px;
       background: #000;
@@ -909,7 +918,7 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
-      z-index: 80;
+      z-index: 95;
       opacity: 0;
       pointer-events: none;
       transition: 0.25s;
@@ -944,7 +953,7 @@
           <span class="dot"></span>
           <span id="netLabel">En línea</span>
         </button>
-        <button id="syncNowBtn" class="btn-icon" title="Sincronizar cola con Google Drive">
+        <button id="syncNowBtn" class="btn-icon" title="Sincronizar con Google Drive">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
           <span id="syncBtnLabel">Sync</span>
         </button>
@@ -1124,7 +1133,7 @@
           <div class="camera-box" onclick="document.getElementById('itemPhotoInput').click()">
             <div style="font-weight:700; color:var(--primary); font-size:0.88rem;">📷 Tomar foto o seleccionar imagen</div>
             <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">Ligera y rápida para sincronizar al instante</div>
-            <img id="itemPhotoPreview" class="camera-preview" alt="Vista previa" />
+            <img id="itemPhotoPreview" class="camera-preview" alt="Vista previa" referrerpolicy="no-referrer" />
             <div id="compressionInfo" class="compression-tag" style="display:none;"></div>
           </div>
           <input type="file" id="itemPhotoInput" accept="image/*" capture="environment" style="display:none;" />
@@ -1167,9 +1176,14 @@
           </label>
         </div>
 
-        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('itemModal')">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar equipo</button>
+        <div class="modal-footer-actions">
+          <div>
+            <button type="button" class="btn btn-danger btn-sm" id="deleteItemFromModalBtn" style="display:none;">🗑 Eliminar equipo</button>
+          </div>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('itemModal')">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar equipo</button>
+          </div>
         </div>
       </form>
     </div>
@@ -1202,7 +1216,7 @@
           <div class="camera-box" onclick="document.getElementById('containerPhotoInput').click()">
             <div style="font-weight:700; color:var(--accent); font-size:0.88rem;">📷 Tomar foto de la maleta, pana o caja</div>
             <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">Ayuda a identificar visualmente dónde va cada equipo</div>
-            <img id="containerPhotoPreview" class="camera-preview" alt="Vista previa contenedor" />
+            <img id="containerPhotoPreview" class="camera-preview" alt="Vista previa contenedor" referrerpolicy="no-referrer" />
             <div id="containerCompressionInfo" class="compression-tag" style="display:none;"></div>
           </div>
           <input type="file" id="containerPhotoInput" accept="image/*" capture="environment" style="display:none;" />
@@ -1213,9 +1227,14 @@
           <input type="text" id="containerNotesInput" placeholder="Ej. Bolsillo lateral izquierdo, tapa amarilla..." />
         </div>
 
-        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('containerModal')">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar contenedor</button>
+        <div class="modal-footer-actions">
+          <div>
+            <button type="button" class="btn btn-danger btn-sm" id="deleteContainerFromModalBtn" style="display:none;">🗑 Eliminar ubicación</button>
+          </div>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn btn-secondary" onclick="closeModal('containerModal')">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar contenedor</button>
+          </div>
         </div>
       </form>
     </div>
@@ -1281,7 +1300,22 @@
       </div>
       <img id="photoModalImg" class="lightbox-img" alt="Foto ampliada" referrerpolicy="no-referrer" />
       <p id="photoModalDesc" style="margin-top:10px; font-size:0.86rem; color:var(--text-muted);"></p>
-      <div id="photoModalExtraAction" style="margin-top:10px;"></div>
+      <div id="photoModalExtraAction" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMACIÓN DE ELIMINACIÓN -->
+  <div class="modal-backdrop" id="confirmModal" style="z-index:90;">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle">Confirmar eliminación</h2>
+        <button class="btn-icon" onclick="closeConfirmModal()">✕</button>
+      </div>
+      <p id="confirmModalMessage" style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;"></p>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:18px;">
+        <button type="button" class="btn btn-secondary" onclick="closeConfirmModal()">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirmModalAcceptBtn">Sí, eliminar</button>
+      </div>
     </div>
   </div>
 
@@ -1383,7 +1417,30 @@
     }
 
     /* ==========================================================================
-       2. HELPERS DE CATEGORÍAS MÚLTIPLES, CONTENEDORES ANIDADOS Y COMPRESIÓN ~50 KB
+       2. DIÁLOGO DE CONFIRMACIÓN LIMPIO
+       ========================================================================== */
+    let confirmCallback = null;
+
+    function askConfirm(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      confirmCallback = onConfirm;
+      openModal('confirmModal');
+    }
+
+    function closeConfirmModal() {
+      confirmCallback = null;
+      closeModal('confirmModal');
+    }
+
+    document.getElementById('confirmModalAcceptBtn').addEventListener('click', async () => {
+      const fn = confirmCallback;
+      closeConfirmModal();
+      if (typeof fn === 'function') await fn();
+    });
+
+    /* ==========================================================================
+       3. HELPERS DE CATEGORÍAS MÚLTIPLES, CONTENEDORES ANIDADOS Y COMPRESIÓN ~50 KB
        ========================================================================== */
     function normalizeCategories(raw) {
       let arr = [];
@@ -1535,28 +1592,42 @@
     }
 
     /* ==========================================================================
-       3. CARGA LIMPIA DESDE INDEXEDDB Y SINCRONIZACIÓN CON GOOGLE DRIVE
+       4. CARGA LIMPIA DESDE INDEXEDDB Y SINCRONIZACIÓN CON GOOGLE DRIVE
        ========================================================================== */
     async function loadStateFromDB() {
       const rawItems = await dbGetAll('items');
+      state.containers = await dbGetAll('containers');
+      const validContainerIds = new Set(state.containers.map(c => c.id));
+
       state.items = rawItems.map(it => ({
         ...it,
         categories: normalizeCategories(it.categories || it.category),
-        containerId: it.containerId || ''
+        containerId: (it.containerId && validContainerIds.has(it.containerId)) ? it.containerId : ''
       }));
 
-      state.containers = await dbGetAll('containers');
       state.events = await dbGetAll('events');
-      state.eventItems = await dbGetAll('eventItems');
+      const validEventIds = new Set(state.events.map(e => e.id));
+      const validItemIds = new Set(state.items.map(i => i.id));
+
+      const rawLinks = await dbGetAll('eventItems');
+      state.eventItems = rawLinks.filter(lk => validEventIds.has(lk.eventId) && validItemIds.has(lk.itemId));
       state.syncQueue = await dbGetAll('syncQueue');
 
-      if (!state.activeEventId || !state.events.some(e => e.id === state.activeEventId)) {
+      if (!state.activeEventId || !validEventIds.has(state.activeEventId)) {
         state.activeEventId = state.events.length ? state.events[0].id : '';
         localStorage.setItem('gc_active_event', state.activeEventId);
+      }
+
+      if (state.checklistContainerFilter && state.checklistContainerFilter !== '__NONE__' && !validContainerIds.has(state.checklistContainerFilter)) {
+        state.checklistContainerFilter = '';
+      }
+      if (state.inventoryContainerFilter && state.inventoryContainerFilter !== '__NONE__' && !validContainerIds.has(state.inventoryContainerFilter)) {
+        state.inventoryContainerFilter = '';
       }
     }
 
     let isSyncing = false;
+    let isPulling = false;
     let pendingResync = false;
     let syncDebounceTimer = null;
 
@@ -1579,7 +1650,7 @@
         clearTimeout(syncDebounceTimer);
         syncDebounceTimer = setTimeout(() => {
           processSyncQueue(true);
-        }, 650);
+        }, 550);
       }
     }
 
@@ -1589,7 +1660,9 @@
         return;
       }
       if (state.syncQueue.length === 0) {
-        if (!silent) showToast('Todo está al día y sincronizado');
+        if (!silent) {
+          await pullFromGoogleDrive(false);
+        }
         return;
       }
 
@@ -1623,6 +1696,7 @@
 
           const response = await fetch(state.gasUrl, {
             method: 'POST',
+            cache: 'no-store',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
               batch: state.syncQueue,
@@ -1697,42 +1771,82 @@
         if (!silent) showToast('Necesitas internet para descargar desde Drive');
         return;
       }
-      if (isSyncing) return;
+      // Nunca pisar cambios locales que aún están esperando subirse
+      if (isSyncing || isPulling || state.syncQueue.length > 0) return;
+
+      isPulling = true;
+      const syncLabel = document.getElementById('syncBtnLabel');
+      if (!silent) syncLabel.textContent = 'Cargando...';
 
       try {
-        if (!silent) showToast('Cargando datos desde Google Drive...');
-        const res = await fetch(state.gasUrl);
+        if (!silent) showToast('Sincronizando desde Google Sheets y Drive...');
+        const sep = state.gasUrl.includes('?') ? '&' : '?';
+        const noCacheUrl = `${state.gasUrl}${sep}t=${Date.now()}`;
+
+        const res = await fetch(noCacheUrl, {
+          method: 'GET',
+          cache: 'no-store'
+        });
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Error leyendo Drive');
+
+        // Verificar de nuevo que no entraron cambios locales mientras descargaba
+        const freshQueue = await dbGetAll('syncQueue');
+        if (freshQueue.length > 0) {
+          isPulling = false;
+          syncLabel.textContent = 'Sync';
+          return;
+        }
 
         await dbClear('items');
         await dbClear('containers');
         await dbClear('events');
         await dbClear('eventItems');
-        await dbClear('syncQueue');
 
-        for (const it of (data.items || [])) {
+        const remoteContainers = data.containers || [];
+        const validCntIds = new Set(remoteContainers.map(c => c.id));
+
+        for (const cnt of remoteContainers) {
+          await dbPut('containers', {
+            ...cnt,
+            parentId: (cnt.parentId && validCntIds.has(cnt.parentId)) ? cnt.parentId : '',
+            photo: cnt.photo || makePlaceholderSvg(cnt.name, '#7c3aed', '#312e81')
+          });
+        }
+
+        const remoteItems = data.items || [];
+        const validItemIds = new Set(remoteItems.map(i => i.id));
+
+        for (const it of remoteItems) {
           await dbPut('items', {
             ...it,
             categories: normalizeCategories(it.categories || it.category),
-            containerId: it.containerId || ''
+            containerId: (it.containerId && validCntIds.has(it.containerId)) ? it.containerId : '',
+            photo: it.photo || makePlaceholderSvg(it.name, '#0ea5e9', '#1e293b')
           });
         }
-        for (const cnt of (data.containers || [])) {
-          await dbPut('containers', cnt);
-        }
-        for (const ev of (data.events || [])) {
+
+        const remoteEvents = data.events || [];
+        const validEventIds = new Set(remoteEvents.map(e => e.id));
+
+        for (const ev of remoteEvents) {
           await dbPut('events', ev);
         }
+
         for (const lk of (data.eventItems || [])) {
-          await dbPut('eventItems', lk);
+          if (validEventIds.has(lk.eventId) && validItemIds.has(lk.itemId)) {
+            await dbPut('eventItems', lk);
+          }
         }
 
         await loadStateFromDB();
         renderAll();
-        if (!silent) showToast('Datos cargados desde Google Drive');
+        if (!silent) showToast('Catálogo actualizado desde Google Drive');
       } catch (err) {
-        if (!silent) showToast('No se pudo cargar desde Drive: ' + err.message);
+        if (!silent) showToast('No se pudo actualizar: ' + err.message);
+      } finally {
+        isPulling = false;
+        syncLabel.textContent = 'Sync';
       }
     }
 
@@ -1747,7 +1861,7 @@
       label.textContent = online ? 'En línea' : 'Sin conexión';
       dbText.textContent = pending > 0
         ? `${pending} cambio(s) pendiente(s) por subir`
-        : `${state.items.length} equipos · Sincronizado`;
+        : `${state.items.length} equipos · ${state.containers.length} ubicaciones`;
 
       const pill = document.getElementById('queueCounterPill');
       const navBadge = document.getElementById('navQueueBadge');
@@ -1757,7 +1871,7 @@
     }
 
     /* ==========================================================================
-       4. RENDERIZADO DE CHECKLIST, INVENTARIO, CONTENEDORES Y EVENTOS
+       5. RENDERIZADO DE CHECKLIST, INVENTARIO, CONTENEDORES Y EVENTOS
        ========================================================================== */
     function renderAll() {
       renderEventSelector();
@@ -1891,7 +2005,6 @@
         return;
       }
 
-      // Agrupar visualmente por contenedor o por categoría activa
       const groups = {};
       filtered.forEach(entry => {
         let groupTitle = '';
@@ -1948,7 +2061,7 @@
             .join('');
 
           const containerBadgeHtml = containerPath
-            ? `<div class="pill-container" title="Ver foto y ruta del contenedor"><span>📦 ${escapeHtml(containerPath)}</span></div>`
+            ? `<div class="pill-container" title="Ver foto y opciones del contenedor"><span>📦 ${escapeHtml(containerPath)}</span></div>`
             : '';
 
           card.innerHTML = `
@@ -2073,7 +2186,7 @@
           };
         }
         card.querySelector('.btn-edit').onclick = () => openEditItemModal(item);
-        card.querySelector('.btn-del').onclick = () => deleteInventoryItem(item.id);
+        card.querySelector('.btn-del').onclick = () => confirmDeleteInventoryItem(item.id);
         container.appendChild(card);
       });
     }
@@ -2097,7 +2210,6 @@
       }
 
       sorted.forEach(cnt => {
-        const directCount = state.items.filter(i => i.containerId === cnt.id).length;
         const descendantIds = getDescendantContainerIds(cnt.id);
         const totalInside = state.items.filter(i => descendantIds.has(i.containerId)).length;
         const subGroupsCount = state.containers.filter(c => c.parentId === cnt.id).length;
@@ -2125,7 +2237,7 @@
         `;
         card.querySelector('.thumb-btn').onclick = () => openContainerLightbox(cnt.id);
         card.querySelector('.btn-edit-cnt').onclick = () => openEditContainerModal(cnt);
-        card.querySelector('.btn-del-cnt').onclick = () => deleteContainer(cnt.id);
+        card.querySelector('.btn-del-cnt').onclick = () => confirmDeleteContainer(cnt.id);
         container.appendChild(card);
       });
     }
@@ -2170,7 +2282,13 @@
           switchTab('tab-checklist');
           renderAll();
         };
-        row.querySelector('.btn-del-ev').onclick = () => deleteEvent(ev.id);
+        row.querySelector('.btn-del-ev').onclick = () => {
+          askConfirm(
+            'Eliminar evento',
+            `¿Deseas eliminar "${ev.name}" y su lista de verificación asociada?`,
+            () => deleteEvent(ev.id)
+          );
+        };
         container.appendChild(row);
       });
     }
@@ -2194,7 +2312,7 @@
     }
 
     /* ==========================================================================
-       5. FORMULARIOS DE EQUIPOS (MULTI-CATEGORÍA + CONTENEDOR) Y CONTENEDORES
+       6. FORMULARIOS DE EQUIPOS (MULTI-CATEGORÍA + CONTENEDOR) Y CONTENEDORES
        ========================================================================== */
     function renderFormCategoryChips() {
       const box = document.getElementById('itemCategoriesChipsBox');
@@ -2289,7 +2407,7 @@
 
     document.getElementById('itemForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      addCategoryTagFromInput(); // Por si escribió una categoría y tocó Guardar directo
+      addCategoryTagFromInput();
 
       const editId = document.getElementById('editItemId').value;
       const name = document.getElementById('itemNameInput').value.trim();
@@ -2367,6 +2485,7 @@
       document.getElementById('editItemId').value = '';
       document.getElementById('itemForm').reset();
       document.getElementById('itemQtyInput').value = '1';
+      document.getElementById('itemPhotoInput').value = '';
       state.tempPhotoDataUrl = '';
       state.selectedFormCategories = [];
       renderFormCategoryChips();
@@ -2374,6 +2493,7 @@
       document.getElementById('itemPhotoPreview').style.display = 'none';
       document.getElementById('compressionInfo').style.display = 'none';
       document.getElementById('autoAddEventWrap').style.display = state.activeEventId ? 'block' : 'none';
+      document.getElementById('deleteItemFromModalBtn').style.display = 'none';
       openModal('itemModal');
     }
 
@@ -2383,6 +2503,7 @@
       document.getElementById('itemNameInput').value = item.name;
       document.getElementById('itemQtyInput').value = item.qty || 1;
       document.getElementById('itemNotesInput').value = item.notes || '';
+      document.getElementById('itemPhotoInput').value = '';
       state.tempPhotoDataUrl = '';
       state.selectedFormCategories = normalizeCategories(item.categories).filter(c => c !== 'General');
       renderFormCategoryChips();
@@ -2393,7 +2514,27 @@
       preview.style.display = 'block';
       document.getElementById('compressionInfo').style.display = 'none';
       document.getElementById('autoAddEventWrap').style.display = 'none';
+
+      const delBtn = document.getElementById('deleteItemFromModalBtn');
+      delBtn.style.display = 'inline-flex';
+      delBtn.onclick = () => {
+        confirmDeleteInventoryItem(item.id, () => closeModal('itemModal'));
+      };
+
       openModal('itemModal');
+    }
+
+    function confirmDeleteInventoryItem(itemId, afterConfirmClose = null) {
+      const item = state.items.find(i => i.id === itemId);
+      const label = item ? item.name : itemId;
+      askConfirm(
+        'Eliminar equipo',
+        `¿Seguro que deseas eliminar "${label}"? También se borrará su foto de Google Drive y se quitará de los checklists.`,
+        async () => {
+          if (typeof afterConfirmClose === 'function') afterConfirmClose();
+          await deleteInventoryItem(itemId);
+        }
+      );
     }
 
     async function deleteInventoryItem(itemId) {
@@ -2403,33 +2544,36 @@
 
       await loadStateFromDB();
       renderAll();
-      showToast('Equipo eliminado');
+      showToast('Equipo y foto eliminados');
 
       await enqueueSync('DELETE_ITEM', { itemId, summary: `Eliminado ${itemId}` });
     }
 
     /* ==========================================================================
-       6. GESTIÓN DE CONTENEDORES ANIDADOS (MALETAS, PANAS, BOLSOS, CAJAS)
+       7. GESTIÓN DE CONTENEDORES ANIDADOS (MALETAS, PANAS, BOLSOS, CAJAS)
        ========================================================================== */
     function openNewContainerModal(fromItemModal = false) {
       state.creatingContainerFromItemModal = fromItemModal;
       document.getElementById('containerModalTitle').textContent = 'Nuevo Contenedor / Subgrupo';
       document.getElementById('editContainerId').value = '';
       document.getElementById('containerForm').reset();
+      document.getElementById('containerPhotoInput').value = '';
       state.tempContainerPhotoDataUrl = '';
       const preselectParent = fromItemModal ? document.getElementById('itemContainerSelect').value : '';
       populateContainerParentSelect(new Set(), preselectParent);
       document.getElementById('containerPhotoPreview').style.display = 'none';
       document.getElementById('containerCompressionInfo').style.display = 'none';
+      document.getElementById('deleteContainerFromModalBtn').style.display = 'none';
       openModal('containerModal');
     }
 
     function openEditContainerModal(cnt) {
       state.creatingContainerFromItemModal = false;
-      document.getElementById('containerModalTitle').textContent = 'Editar Contenedor';
+      document.getElementById('containerModalTitle').textContent = 'Editar Contenedor / Ubicación';
       document.getElementById('editContainerId').value = cnt.id;
       document.getElementById('containerNameInput').value = cnt.name;
       document.getElementById('containerNotesInput').value = cnt.notes || '';
+      document.getElementById('containerPhotoInput').value = '';
       state.tempContainerPhotoDataUrl = '';
 
       const excludeIds = getDescendantContainerIds(cnt.id);
@@ -2439,6 +2583,13 @@
       preview.src = cnt.photo;
       preview.style.display = 'block';
       document.getElementById('containerCompressionInfo').style.display = 'none';
+
+      const delBtn = document.getElementById('deleteContainerFromModalBtn');
+      delBtn.style.display = 'inline-flex';
+      delBtn.onclick = () => {
+        confirmDeleteContainer(cnt.id, () => closeModal('containerModal'));
+      };
+
       openModal('containerModal');
     }
 
@@ -2493,6 +2644,24 @@
       }
     });
 
+    function confirmDeleteContainer(containerId, afterConfirmClose = null) {
+      const cnt = state.containers.find(c => c.id === containerId);
+      const label = cnt ? cnt.name : containerId;
+      const itemsInside = state.items.filter(i => i.containerId === containerId).length;
+      const extraInfo = itemsInside > 0
+        ? ` Los ${itemsInside} equipo(s) que estaban adentro quedarán sin ubicación asignada (no se borrarán).`
+        : '';
+
+      askConfirm(
+        'Eliminar ubicación / contenedor',
+        `¿Seguro que deseas eliminar "${label}"? Se borrará de la hoja y su foto irá a la papelera de Google Drive.${extraInfo}`,
+        async () => {
+          if (typeof afterConfirmClose === 'function') afterConfirmClose();
+          await deleteContainer(containerId);
+        }
+      );
+    }
+
     async function deleteContainer(containerId) {
       const target = state.containers.find(c => c.id === containerId);
       const fallbackParent = target ? (target.parentId || '') : '';
@@ -2511,13 +2680,20 @@
 
       await dbDelete('containers', containerId);
       await loadStateFromDB();
+
+      // Si estaba abierto el selector de contenedor dentro del modal de equipo, refrescarlo
+      if (document.getElementById('itemModal').classList.contains('open')) {
+        const currentSel = document.getElementById('itemContainerSelect').value;
+        populateItemContainerSelect(currentSel === containerId ? '' : currentSel);
+      }
+
       renderAll();
-      showToast('Contenedor eliminado');
+      showToast('Ubicación y foto eliminadas');
       await enqueueSync('DELETE_CONTAINER', { containerId, summary: `Contenedor eliminado ${containerId}` });
     }
 
     /* ==========================================================================
-       7. CHECKLIST, ASIGNACIÓN, EVENTOS Y LIGHTBOX
+       8. CHECKLIST, ASIGNACIÓN, EVENTOS Y LIGHTBOX
        ========================================================================== */
     async function toggleChecklistCheck(linkId) {
       const link = state.eventItems.find(l => l.id === linkId);
@@ -2733,6 +2909,7 @@
 
       const extraWrap = document.getElementById('photoModalExtraAction');
       extraWrap.innerHTML = '';
+
       if (cnt.parentId) {
         const parentBtn = document.createElement('button');
         parentBtn.className = 'btn btn-secondary btn-sm';
@@ -2742,11 +2919,35 @@
         extraWrap.appendChild(parentBtn);
       }
 
+      const actionsRow = document.createElement('div');
+      actionsRow.style.display = 'grid';
+      actionsRow.style.gridTemplateColumns = '1fr 1fr';
+      actionsRow.style.gap = '8px';
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'btn btn-secondary btn-sm';
+      editBtn.textContent = '✎ Editar ubicación';
+      editBtn.onclick = () => {
+        closeModal('photoModal');
+        openEditContainerModal(cnt);
+      };
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'btn btn-danger btn-sm';
+      delBtn.textContent = '🗑 Eliminar ubicación';
+      delBtn.onclick = () => {
+        confirmDeleteContainer(cnt.id, () => closeModal('photoModal'));
+      };
+
+      actionsRow.appendChild(editBtn);
+      actionsRow.appendChild(delBtn);
+      extraWrap.appendChild(actionsRow);
+
       openModal('photoModal');
     }
 
     /* ==========================================================================
-       8. UTILIDADES Y EVENTOS DE INTERFAZ
+       9. UTILIDADES Y EVENTOS DE INTERFAZ
        ========================================================================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -2781,7 +2982,6 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Sub-pestañas de Inventario (Equipos vs Maletas/Contenedores)
     document.getElementById('btnInvSubItems').addEventListener('click', () => {
       state.invSubTab = 'items';
       document.getElementById('btnInvSubItems').classList.add('active', 'primary');
@@ -2857,20 +3057,46 @@
       updateNetworkUI();
       if (isEffectivelyOnline()) {
         showToast('Conexión restaurada');
-        if (state.syncQueue.length > 0) processSyncQueue(true);
+        if (state.syncQueue.length > 0) {
+          processSyncQueue(true);
+        } else {
+          pullFromGoogleDrive(true);
+        }
       } else {
         showToast('Modo Sin Conexión activado (simulación)');
       }
     });
 
-    document.getElementById('syncNowBtn').addEventListener('click', () => processSyncQueue(false));
+    document.getElementById('syncNowBtn').addEventListener('click', async () => {
+      if (state.syncQueue.length > 0) {
+        await processSyncQueue(false);
+      } else {
+        await pullFromGoogleDrive(false);
+      }
+    });
+
     document.getElementById('pullDriveBtn').addEventListener('click', () => pullFromGoogleDrive(false));
 
-    window.addEventListener('online', () => {
+    window.addEventListener('online', async () => {
       updateNetworkUI();
-      processSyncQueue(true);
+      if (state.syncQueue.length > 0) {
+        await processSyncQueue(true);
+      } else {
+        await pullFromGoogleDrive(true);
+      }
     });
     window.addEventListener('offline', updateNetworkUI);
+
+    // Al volver a la app (por ejemplo tras editar o borrar filas en Google Sheets), sincronizar automáticamente
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState === 'visible' && isEffectivelyOnline() && state.gasUrl) {
+        if (state.syncQueue.length > 0) {
+          await processSyncQueue(true);
+        } else {
+          await pullFromGoogleDrive(true);
+        }
+      }
+    });
 
     document.getElementById('gasUrlInput').value = state.gasUrl;
     document.getElementById('saveGasUrlBtn').addEventListener('click', () => {
@@ -2895,29 +3121,21 @@
       a.click();
     });
 
-    let clearConfirmTimer = null;
-    document.getElementById('clearAllBtn').addEventListener('click', async function () {
-      if (this.dataset.confirm !== '1') {
-        this.dataset.confirm = '1';
-        this.textContent = '¿Seguro? Toca otra vez para vaciar';
-        clearTimeout(clearConfirmTimer);
-        clearConfirmTimer = setTimeout(() => {
-          this.dataset.confirm = '';
-          this.textContent = 'Vaciar catálogo completo';
-        }, 4000);
-        return;
-      }
-
-      this.dataset.confirm = '';
-      this.textContent = 'Vaciar catálogo completo';
-      await dbClear('items');
-      await dbClear('containers');
-      await dbClear('eventItems');
-      await dbClear('syncQueue');
-      await loadStateFromDB();
-      renderAll();
-      showToast('Catálogo y contenedores vaciados');
-      await enqueueSync('CLEAR_ALL', { summary: 'Catálogo vaciado' });
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      askConfirm(
+        'Vaciar catálogo completo',
+        '¿Seguro que deseas borrar TODOS los equipos, ubicaciones y sus fotos tanto de la app como de Google Sheets y Drive?',
+        async () => {
+          await dbClear('items');
+          await dbClear('containers');
+          await dbClear('eventItems');
+          await dbClear('syncQueue');
+          await loadStateFromDB();
+          renderAll();
+          showToast('Catálogo y contenedores vaciados');
+          await enqueueSync('CLEAR_ALL', { summary: 'Catálogo vaciado' });
+        }
+      );
     });
 
     (async function init() {
@@ -2925,7 +3143,6 @@
       await loadStateFromDB();
       renderAll();
 
-      // Sincronización automática con Google Drive al abrir (para compartir entre usuarios)
       if (isEffectivelyOnline() && state.gasUrl) {
         if (state.syncQueue.length > 0) {
           await processSyncQueue(true);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gearcheck-pro-v7';
+const CACHE_NAME = 'gearcheck-pro-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -28,7 +28,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  if (event.request.url.includes('script.google.com')) return;
+  if (
+    event.request.url.includes('script.google.com') ||
+    event.request.url.includes('googleusercontent.com')
+  ) {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)
